@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#fffaf2">
+    <title>tabemonoco パズル</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-shell">
+        <header class="topbar" aria-label="ゲーム情報">
+            <div class="brand" aria-label="tabemonocoパズル">
+                <span class="brand-mark">t</span>
+                <span class="brand-name">tabemonoco</span>
+            </div>
+
+            <div class="score-card">
+                <span class="score-label">SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+            <div class="score-card best-card">
+                <span class="score-label">HIGH</span>
+                <strong id="high-score">0</strong>
+            </div>
+
+            <button id="sound-btn" class="icon-btn" type="button" aria-label="サウンドをミュート">🔊</button>
+            <button id="pause-btn" class="icon-btn" type="button" aria-label="一時停止">Ⅱ</button>
+        </header>
+
+        <main class="play-area">
+            <section class="board-wrap" aria-label="ゲーム盤面">
+                <canvas id="game-canvas"></canvas>
+
+                <div id="title-overlay" class="overlay active">
+                    <div class="overlay-card title-card">
+                        <div class="title-badge">あそびたのしい！</div>
+                        <h1><span>tabemonoco</span><small>パズル</small></h1>
+                        <div id="title-chars" class="title-chars" aria-label="キャラクター一覧"></div>
+                        <p class="title-best">現在のハイスコア</p>
+                        <p class="title-best-value"><span id="title-high-score">0</span> pt</p>
+                        <button id="start-btn" class="primary-btn" type="button">ゲームスタート</button>
+                    </div>
+                </div>
+
+                <div id="pause-overlay" class="overlay">
+                    <div class="overlay-card compact-card">
+                        <div class="pause-icon">Ⅱ</div>
+                        <h2>一時停止</h2>
+                        <button id="resume-btn" class="primary-btn" type="button">ゲームを再開</button>
+                    </div>
+                </div>
+
+                <div id="gameover-overlay" class="overlay">
+                    <div class="overlay-card gameover-card">
+                        <div id="new-record-badge" class="new-record">NEW RECORD!</div>
+                        <h2>GAME OVER</h2>
+                        <div class="result-grid">
+                            <div class="result-primary">
+                                <span>YOUR SCORE</span>
+                                <strong id="final-score">0</strong>
+                            </div>
+                            <div class="result-sub">
+                                <span>BEST SCORE</span>
+                                <strong id="final-best">0</strong>
+                            </div>
+                        </div>
+                        <div class="result-stats">
+                            <span>消去ライン <strong id="final-lines">0</strong></span>
+                            <span>到達レベル <strong id="final-level">1</strong></span>
+                        </div>
+                        <div class="top-scores">
+                            <h3>TOP 3</h3>
+                            <ol id="top-scores-list"></ol>
+                        </div>
+                        <button id="restart-btn" class="primary-btn" type="button">もう一度遊ぶ</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="control-panel" aria-label="操作ボタン">
+                <div class="next-card side-next-card" aria-label="次のブロック">
+                    <span class="score-label">NEXT</span>
+                    <canvas id="next-canvas" width="52" height="52"></canvas>
+                </div>
+                <button class="control-btn rotate" data-action="rotate" type="button" aria-label="回転"><span class="control-icon">↻</span><span class="control-name">回転</span></button>
+                <button class="control-btn" data-action=    "left" type="button" aria-label="左に移動"><span class="control-icon">←</span><span class="control-name">左</span></button>
+                <button class="control-btn" data-action="right" type="button" aria-label="右に移動"><span class="control-icon">→</span><span class="control-name">右</span></button>
+                <button class="control-btn" data-action="down" type="button" aria-label="ソフトドロップ"><span class="control-icon">↓</span><span class="control-name">下</span></button>
+                <button class="control-btn hard" data-action="hard" type="button" aria-label="ハードドロップ"><span class="control-icon">⤓</span><span class="control-name">落とす</span></button>
+            </aside>
+        </main>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
