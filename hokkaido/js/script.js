@@ -578,3 +578,12 @@ document.addEventListener("keydown", event => {
 renderSlider();
 startAutoSlide();
 animateHero();
+
+//#lang-jaのURLを日本語ページに変更
+document.getElementById('lang-ja').href = 'https://translate.google.com/translate?sl=ja&amp;tl=ja&amp;u=https://isbsmoer.github.io/hokkaido/';
+
+// #lang-enのURLを英語ページに変更
+document.getElementById('lang-en').href = 'https://translate.google.com/translate?sl=ja&amp;tl=en&amp;u=https://isbsmoer.github.io/hokkaido/';
+
+// #lang-zhのURLを中国語ページに変更
+document.getElementById('lang-zh').href = 'https://translate.google.com/translate?sl=ja&amp;tl=ko&amp;u=https://isbsmoer.github.io/hokkaido';
