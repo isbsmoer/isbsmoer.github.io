@@ -1,10 +1,11 @@
-/* tabemonoco パズルゲーム */
+/* tabemonoco パズル（ぷよぷよ風：8列×12段・4個消去＆連鎖） */
 
 // === 調整しやすい主要定数 ===
 const COLS = 8;
-const ROWS = 14;
-const INITIAL_DROP_MS = 800;
-const MIN_DROP_MS = 120;
+const ROWS = 12;
+const INITIAL_DROP_MS = 750;
+const MIN_DROP_MS = 160;
+const CHAIN_STEP_MS = 320; // 消去→落下のテンポ
 
 // === キャラクター定義（画像や名前を追加・変更しやすい） ===
 const CHARACTERS = [
@@ -15,15 +16,13 @@ const CHARACTERS = [
     { image: "./img/chara05.png", name: "キャラ5", color: "#cba6ff" }
 ];
 
-const TETROMINOES = {
-    I: [[1,1,1,1]],
-    O: [[1,1],[1,1]],
-    T: [[0,1,0],[1,1,1]],
-    S: [[0,1,1],[1,1,0]],
-    Z: [[1,1,0],[0,1,1]],
-    J: [[1,0,0],[1,1,1]],
-    L: [[0,0,1],[1,1,1]]
-};
+// 子ぷよの相対位置（0:上, 1:右, 2:下, 3:左）
+const DIR_OFFSETS = [
+    { dx: 0, dy: -1 },
+    { dx: 1, dy: 0 },
+    { dx: 0, dy: 1 },
+    { dx: -1, dy: 0 }
+];
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas ? canvas.getContext("2d") : null;
@@ -34,13 +33,14 @@ let board = [];
 let current = null;
 let nextPiece = null;
 let score = 0;
-let lines = 0;
+let clearedTotal = 0;
 let level = 1;
-let state = "title";
+let state = "title"; // title | playing | resolving | paused | gameover
 let lastTime = 0;
 let dropAccumulator = 0;
 let cellSize = 0;
 let particles = [];
+let chainText = null; // { text, life }
 let muted = false;
 let audioContext = null;
 
@@ -60,55 +60,52 @@ function resetBoard() {
     board = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
 }
 
+function randomCharIndex() {
+    return Math.floor(Math.random() * CHARACTERS.length);
+}
+
 function randomPiece() {
-    const keys = Object.keys(TETROMINOES);
-    const shapeName = keys[Math.floor(Math.random() * keys.length)];
-    const charIndex = Math.floor(Math.random() * CHARACTERS.length);
     return {
-        name: shapeName,
-        matrix: TETROMINOES[shapeName].map(row => [...row]),
-        charIndex,
-        x: 0,
-        y: 0
+        x: Math.floor(COLS / 2) - 1,
+        y: 1,
+        dir: 0, // 初期は上に子ぷよ
+        axisChar: randomCharIndex(),
+        subChar: randomCharIndex()
     };
+}
+
+function getCells(piece, offsetX = 0, offsetY = 0, dir = piece.dir) {
+    const off = DIR_OFFSETS[dir];
+    return [
+        { x: piece.x + offsetX, y: piece.y + offsetY, charIndex: piece.axisChar },
+        { x: piece.x + offsetX + off.dx, y: piece.y + offsetY + off.dy, charIndex: piece.subChar }
+    ];
+}
+
+function isValidCells(cells) {
+    for (const c of cells) {
+        if (c.x < 0 || c.x >= COLS || c.y >= ROWS) return false;
+        if (c.y >= 0 && board[c.y][c.x] !== null) return false;
+    }
+    return true;
 }
 
 function spawnPiece() {
     current = nextPiece || randomPiece();
     nextPiece = randomPiece();
-    current.x = Math.floor((COLS - current.matrix[0].length) / 2);
-    current.y = 0;
+    current.x = Math.floor(COLS / 2) - 1;
+    current.y = 1;
+    current.dir = 0;
     drawNext();
 
-    if (!isValid(current, 0, 0, current.matrix)) {
+    if (!isValidCells(getCells(current))) {
         endGame();
     }
 }
 
-function cloneMatrix(matrix) {
-    return matrix.map(row => [...row]);
-}
-
-function rotateMatrix(matrix) {
-    return matrix[0].map((_, column) => matrix.map(row => row[column]).reverse());
-}
-
-function isValid(piece, offsetX = 0, offsetY = 0, matrix = piece.matrix) {
-    for (let y = 0; y < matrix.length; y++) {
-        for (let x = 0; x < matrix[y].length; x++) {
-            if (!matrix[y][x]) continue;
-            const boardX = piece.x + x + offsetX;
-            const boardY = piece.y + y + offsetY;
-            if (boardX < 0 || boardX >= COLS || boardY >= ROWS) return false;
-            if (boardY >= 0 && board[boardY][boardX]) return false;
-        }
-    }
-    return true;
-}
-
 function move(dx, dy, soft = false) {
     if (state !== "playing" || !current) return false;
-    if (isValid(current, dx, dy)) {
+    if (isValidCells(getCells(current, dx, dy))) {
         current.x += dx;
         current.y += dy;
         if (dy > 0 && soft) {
@@ -124,12 +121,18 @@ function move(dx, dy, soft = false) {
 
 function rotatePiece() {
     if (state !== "playing" || !current) return;
-    const rotated = rotateMatrix(current.matrix);
-    const kicks = [0, -1, 1, -2, 2];
-    for (const kick of kicks) {
-        if (isValid(current, kick, 0, rotated)) {
-            current.x += kick;
-            current.matrix = rotated;
+    const nextDir = (current.dir + 1) % 4;
+    const kicks = [
+        { dx: 0, dy: 0 },
+        { dx: -1, dy: 0 },
+        { dx: 1, dy: 0 },
+        { dx: 0, dy: -1 }
+    ];
+    for (const k of kicks) {
+        if (isValidCells(getCells(current, k.dx, k.dy, nextDir))) {
+            current.x += k.dx;
+            current.y += k.dy;
+            current.dir = nextDir;
             playTone("rotate");
             return;
         }
@@ -139,7 +142,7 @@ function rotatePiece() {
 function hardDrop() {
     if (state !== "playing" || !current) return;
     let distance = 0;
-    while (isValid(current, 0, 1)) {
+    while (isValidCells(getCells(current, 0, 1))) {
         current.y++;
         distance++;
     }
@@ -150,78 +153,173 @@ function hardDrop() {
 
 function lockPiece(hard = false) {
     if (!current) return;
+    const cells = getCells(current);
     let toppedOut = false;
-    current.matrix.forEach((row, y) => {
-        row.forEach((value, x) => {
-            if (!value) return;
-            const boardY = current.y + y;
-            const boardX = current.x + x;
-            if (boardY < 0) {
-                toppedOut = true;
-            } else {
-                board[boardY][boardX] = current.charIndex;
-            }
-        });
-    });
 
+    for (const c of cells) {
+        if (c.y < 0) {
+            toppedOut = true;
+        } else {
+            board[c.y][c.x] = c.charIndex;
+        }
+    }
+
+    current = null;
+    dropAccumulator = 0;
     playTone(hard ? "land" : "lock");
+
     if (toppedOut) {
         endGame();
         return;
     }
 
-    clearLines();
-    spawnPiece();
+    applyGravity();
+    resolveChains(1);
 }
 
-function clearLines() {
-    const clearedRows = [];
-    for (let y = ROWS - 1; y >= 0; y--) {
-        if (board[y].every(cell => cell !== null)) {
-            clearedRows.push(y);
-            board.splice(y, 1);
-            board.unshift(Array(COLS).fill(null));
-            y++;
+function applyGravity() {
+    let moved = false;
+    for (let x = 0; x < COLS; x++) {
+        let writeY = ROWS - 1;
+        for (let y = ROWS - 1; y >= 0; y--) {
+            if (board[y][x] !== null) {
+                if (y !== writeY) {
+                    board[writeY][x] = board[y][x];
+                    board[y][x] = null;
+                    moved = true;
+                }
+                writeY--;
+            }
         }
     }
-
-    const count = clearedRows.length;
-    if (count === 0) return;
-
-    const points = [0, 100, 300, 500, 800][count] || 800;
-    score += points * level;
-    lines += count;
-    level = Math.floor(lines / 10) + 1;
-    updateHud();
-    playTone("clear");
-    createParticles(clearedRows);
+    return moved;
 }
 
-function createParticles(rows) {
-    if (!ctx) return;
-    rows.forEach(row => {
-        for (let i = 0; i < 14; i++) {
-            particles.push({
-                x: (Math.random() * COLS) * cellSize,
-                y: (row + 0.5) * cellSize,
-                vx: (Math.random() - 0.5) * 3,
-                vy: -Math.random() * 3 - 0.5,
-                life: 40,
-                size: 3 + Math.random() * 5,
-                color: ["#ff8fa3", "#ffd166", "#7bdcb5", "#82b1ff", "#cba6ff"][i % 5]
-            });
+function findConnectedGroups() {
+    const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+    const groups = [];
+    const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+
+    for (let y = 0; y < ROWS; y++) {
+        for (let x = 0; x < COLS; x++) {
+            const target = board[y][x];
+            if (target === null || visited[y][x]) continue;
+
+            const queue = [{ x, y }];
+            const group = [];
+            visited[y][x] = true;
+
+            while (queue.length > 0) {
+                const pos = queue.shift();
+                group.push(pos);
+                for (const [dx, dy] of dirs) {
+                    const nx = pos.x + dx;
+                    const ny = pos.y + dy;
+                    if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && !visited[ny][nx] && board[ny][nx] === target) {
+                        visited[ny][nx] = true;
+                        queue.push({ x: nx, y: ny });
+                    }
+                }
+            }
+
+            if (group.length >= 4) {
+                groups.push({ charIndex: target, cells: group });
+            }
         }
+    }
+    return groups;
+}
+
+function resolveChains(chainCount) {
+    const groups = findConnectedGroups();
+    if (groups.length === 0) {
+        if (state === "resolving") state = "playing";
+        spawnPiece();
+        return;
+    }
+
+    state = "resolving";
+    let erasedCount = 0;
+
+    groups.forEach(group => {
+        group.cells.forEach(pos => {
+            createCellParticles(pos.x, pos.y, group.charIndex);
+            board[pos.y][pos.x] = null;
+            erasedCount++;
+        });
     });
+
+    const chainBonus = Math.pow(2, chainCount - 1);
+    score += erasedCount * 10 * chainBonus * level;
+    clearedTotal += erasedCount;
+    level = Math.floor(clearedTotal / 30) + 1;
+    updateHud();
+
+    if (chainCount >= 2) {
+        chainText = { text: `${chainCount} れんさ！`, life: 45 };
+    } else {
+        chainText = { text: "きえた！", life: 25 };
+    }
+
+    playTone("clear", chainCount);
+
+    setTimeout(() => {
+        if (state !== "resolving") return;
+        applyGravity();
+        setTimeout(() => {
+            if (state !== "resolving") return;
+            resolveChains(chainCount + 1);
+        }, CHAIN_STEP_MS * 0.6);
+    }, CHAIN_STEP_MS);
+}
+
+function createCellParticles(px, py, charIndex) {
+    if (!ctx) return;
+    const color = CHARACTERS[charIndex]?.color || "#ff8fa3";
+    for (let i = 0; i < 6; i++) {
+        particles.push({
+            x: (px + 0.5) * cellSize,
+            y: (py + 0.5) * cellSize,
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: -Math.random() * 3 - 0.5,
+            life: 32,
+            size: 3 + Math.random() * 4,
+            color
+        });
+    }
 }
 
 function updateParticles() {
     particles.forEach(particle => {
         particle.x += particle.vx;
         particle.y += particle.vy;
-        particle.vy += 0.12;
+        particle.vy += 0.14;
         particle.life--;
     });
     particles = particles.filter(particle => particle.life > 0);
+
+    if (chainText) {
+        chainText.life--;
+        if (chainText.life <= 0) chainText = null;
+    }
+}
+
+function getGhostCells() {
+    if (!current) return [];
+    let offsetY = 0;
+    while (isValidCells(getCells(current, 0, offsetY + 1))) {
+        offsetY++;
+    }
+    const baseCells = getCells(current, 0, offsetY);
+    return baseCells.map(c => {
+        let gy = c.y;
+        while (gy + 1 < ROWS && (board[gy + 1][c.x] === null)) {
+            const conflict = baseCells.some(other => other !== c && other.x === c.x && other.y === gy + 1);
+            if (conflict) break;
+            gy++;
+        }
+        return { x: c.x, y: gy, charIndex: c.charIndex };
+    });
 }
 
 function drawGrid() {
@@ -248,22 +346,36 @@ function drawGrid() {
     ctx.restore();
 }
 
+function drawGhostCell(px, py, charIndex) {
+    if (!ctx || py < 0) return;
+    const character = CHARACTERS[charIndex];
+    const x = px * cellSize;
+    const y = py * cellSize;
+    const padding = Math.max(2, cellSize * 0.1);
+
+    ctx.save();
+    ctx.globalAlpha = 0.25;
+    ctx.fillStyle = character ? character.color : "#ff8fa3";
+    ctx.beginPath();
+    ctx.arc(x + cellSize / 2, y + cellSize / 2, (cellSize - padding * 2) / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+}
+
 function drawCell(px, py, charIndex) {
     if (!ctx || py < 0) return;
     const character = CHARACTERS[charIndex];
     const x = px * cellSize;
     const y = py * cellSize;
-    const padding = Math.max(1.5, cellSize * 0.055);
+    const padding = Math.max(1.5, cellSize * 0.05);
 
     ctx.save();
-
     if (character && preloadedImages[charIndex] && preloadedImages[charIndex].naturalWidth > 0) {
         ctx.drawImage(preloadedImages[charIndex], x + padding, y + padding, cellSize - padding * 2, cellSize - padding * 2);
     } else {
-        // 読み込み失敗時だけ、透過画像の代わりに番号付きフォールバックを表示
         ctx.fillStyle = character ? character.color : "#ff8fa3";
         ctx.beginPath();
-        ctx.roundRect(x + 1, y + 1, cellSize - 2, cellSize - 2, cellSize * 0.16);
+        ctx.arc(x + cellSize / 2, y + cellSize / 2, (cellSize - padding * 2) / 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#fff";
         ctx.font = `900 ${Math.max(10, cellSize * 0.38)}px 'Zen Maru Gothic', sans-serif`;
@@ -291,11 +403,11 @@ function draw() {
     });
 
     if (current && state !== "title") {
-        current.matrix.forEach((row, y) => {
-            row.forEach((value, x) => {
-                if (value) drawCell(current.x + x, current.y + y, current.charIndex);
-            });
-        });
+        const ghostCells = getGhostCells();
+        ghostCells.forEach(c => drawGhostCell(c.x, c.y, c.charIndex));
+
+        const activeCells = getCells(current);
+        activeCells.forEach(c => drawCell(c.x, c.y, c.charIndex));
     }
 
     particles.forEach(particle => {
@@ -306,6 +418,20 @@ function draw() {
         ctx.fill();
         ctx.globalAlpha = 1;
     });
+
+    if (chainText) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, chainText.life / 15);
+        ctx.font = `900 ${Math.max(18, cellSize * 0.6)}px 'Zen Maru Gothic', sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = "#ffffff";
+        ctx.strokeText(chainText.text, (COLS * cellSize) / 2, (ROWS * cellSize) / 2);
+        ctx.fillStyle = "#ff5c7c";
+        ctx.fillText(chainText.text, (COLS * cellSize) / 2, (ROWS * cellSize) / 2);
+        ctx.restore();
+    }
 
     ctx.restore();
 }
@@ -318,13 +444,11 @@ function resizeCanvas() {
     const horizontalBorder = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth);
     const boardRatio = COLS / ROWS;
 
-    // board-wrapの内側に収まる最大の盤面サイズを計算する
     const innerWidth = Math.max(1, rect.width - horizontalBorder);
     const innerHeight = Math.max(1, rect.height - (parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth)));
     let width = innerWidth;
     let height = width / boardRatio;
 
-    // 縦幅が足りない場合は高さを基準に縮小する
     if (height > innerHeight) {
         height = innerHeight;
         width = height * boardRatio;
@@ -343,40 +467,33 @@ function resizeCanvas() {
 function drawNext() {
     if (!nextCtx || !nextPiece || !nextCanvas) return;
     const dpr = Math.max(1, window.devicePixelRatio || 1);
-    nextCanvas.width = 80 * dpr;
-    nextCanvas.height = 80 * dpr;
+    nextCanvas.width = 72 * dpr;
+    nextCanvas.height = 72 * dpr;
     nextCanvas.style.width = "72px";
     nextCanvas.style.height = "72px";
     nextCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    nextCtx.clearRect(0, 0, 80, 80);
+    nextCtx.clearRect(0, 0, 72, 72);
 
-    const size = 16;
-    const matrix = nextPiece.matrix;
-    const offsetX = (80 - matrix[0].length * size) / 2;
-    const offsetY = (80 - matrix.length * size) / 2;
+    const size = 24;
+    const offsetX = (72 - size) / 2;
+    const topY = 14;
+    const bottomY = topY + size + 2;
 
-    matrix.forEach((row, y) => row.forEach((value, x) => {
-        if (!value) return;
-        const character = CHARACTERS[nextPiece.charIndex];
-        const image = preloadedImages[nextPiece.charIndex];
+    const drawItem = (charIndex, yPos) => {
+        const character = CHARACTERS[charIndex];
+        const image = preloadedImages[charIndex];
         if (image && image.naturalWidth > 0) {
-            const imageSize = size * 0.8;
-            const imageOffset = (size - imageSize) / 2;
-            nextCtx.drawImage(
-                image,
-                offsetX + x * size + imageOffset,
-                offsetY + y * size + imageOffset,
-                imageSize,
-                imageSize
-            );
+            nextCtx.drawImage(image, offsetX, yPos, size, size);
         } else {
-            // 画像読み込み失敗時のみフォールバック表示
             nextCtx.fillStyle = character.color;
             nextCtx.beginPath();
-            nextCtx.roundRect(offsetX + x * size + 1, offsetY + y * size + 1, size - 2, size - 2, 2);
+            nextCtx.arc(offsetX + size / 2, yPos + size / 2, size / 2 - 2, 0, Math.PI * 2);
             nextCtx.fill();
         }
-    }));
+    };
+
+    drawItem(nextPiece.subChar, topY);
+    drawItem(nextPiece.axisChar, bottomY);
 }
 
 function dropInterval() {
@@ -403,8 +520,10 @@ function gameLoop(time = 0) {
 function updateHud() {
     const scoreEl = document.getElementById("score");
     const highEl = document.getElementById("high-score");
+    const titleHighEl = document.getElementById("title-high-score");
     if (scoreEl) scoreEl.textContent = score.toLocaleString("ja-JP");
     if (highEl) highEl.textContent = getHighScore().toLocaleString("ja-JP");
+    if (titleHighEl) titleHighEl.textContent = getHighScore().toLocaleString("ja-JP");
 }
 
 function getHighScore() {
@@ -436,9 +555,10 @@ function saveScore() {
 function startGame() {
     resetBoard();
     score = 0;
-    lines = 0;
+    clearedTotal = 0;
     level = 1;
     particles = [];
+    chainText = null;
     state = "playing";
     nextPiece = randomPiece();
     spawnPiece();
@@ -446,6 +566,19 @@ function startGame() {
     updateHud();
     hideOverlays();
     ensureAudio();
+}
+
+function showTitle() {
+    resetBoard();
+    current = null;
+    nextPiece = null;
+    particles = [];
+    chainText = null;
+    state = "title";
+    hideOverlays();
+    document.getElementById("title-overlay")?.classList.add("active");
+    updateHud();
+    draw();
 }
 
 function endGame() {
@@ -463,7 +596,7 @@ function endGame() {
 
     if (finalScore) finalScore.textContent = score.toLocaleString("ja-JP");
     if (finalBest) finalBest.textContent = result.best.toLocaleString("ja-JP");
-    if (finalLines) finalLines.textContent = String(lines);
+    if (finalLines) finalLines.textContent = String(clearedTotal);
     if (finalLevel) finalLevel.textContent = String(level);
     if (badge) badge.classList.toggle("show", result.newRecord);
     if (list) {
@@ -503,7 +636,7 @@ function ensureAudio() {
     if (audioContext?.state === "suspended") audioContext.resume();
 }
 
-function playTone(type) {
+function playTone(type, chainCount = 1) {
     if (muted) return;
     ensureAudio();
     if (!audioContext) return;
@@ -513,7 +646,7 @@ function playTone(type) {
         rotate: [320, 0.06, "triangle", 0.025],
         lock: [110, 0.05, "triangle", 0.03],
         land: [145, 0.08, "sine", 0.035],
-        clear: [620, 0.18, "sine", 0.05],
+        clear: [520 + (chainCount - 1) * 110, 0.18, "sine", 0.05],
         gameover: [90, 0.35, "sawtooth", 0.035]
     };
     const setting = settings[type];
@@ -523,7 +656,9 @@ function playTone(type) {
     const gain = audioContext.createGain();
     oscillator.type = setting[2];
     oscillator.frequency.setValueAtTime(setting[0], audioContext.currentTime);
-    if (type === "clear") oscillator.frequency.exponentialRampToValueAtTime(880, audioContext.currentTime + setting[1]);
+    if (type === "clear") {
+        oscillator.frequency.exponentialRampToValueAtTime(setting[0] * 1.4, audioContext.currentTime + setting[1]);
+    }
     gain.gain.setValueAtTime(setting[3], audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + setting[1]);
     oscillator.connect(gain);
@@ -545,6 +680,7 @@ function stopHold() {
 }
 
 function performAction(action) {
+    if (state !== "playing") return;
     if (action === "left") move(-1, 0);
     if (action === "right") move(1, 0);
     if (action === "down") move(0, 1, true);
@@ -554,7 +690,6 @@ function performAction(action) {
 
 document.querySelectorAll(".control-btn").forEach(button => {
     button.addEventListener("pointerdown", event => {
-        event.preventEvent?.();
         event.preventDefault();
         button.setPointerCapture?.(event.pointerId);
         button.classList.add("pressed");
@@ -582,7 +717,10 @@ if (canvas) {
     });
 
     canvas.addEventListener("pointerup", event => {
-        if (!swipeStart) return;
+        if (!swipeStart || state !== "playing") {
+            swipeStart = null;
+            return;
+        }
         const dx = event.clientX - swipeStart.x;
         const dy = event.clientY - swipeStart.y;
         const elapsed = Date.now() - swipeStart.time;
@@ -600,6 +738,12 @@ if (canvas) {
 
 // === キーボード操作 ===
 document.addEventListener("keydown", event => {
+    if (event.key.toLowerCase() === "p" || event.key === "Escape") {
+        togglePause();
+        return;
+    }
+    if (state !== "playing") return;
+
     if (["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", " ", "Space"].includes(event.key)) {
         event.preventDefault();
     }
@@ -608,12 +752,12 @@ document.addEventListener("keydown", event => {
     if (event.key === "ArrowDown" || event.key.toLowerCase() === "s") move(0, 1, true);
     if (["ArrowUp", "w", "W", "x", "X", "z", "Z"].includes(event.key)) rotatePiece();
     if (event.key === " " || event.code === "Space") hardDrop();
-    if (event.key.toLowerCase() === "p" || event.key === "Escape") togglePause();
 });
 
 // === ボタン／画面初期化 ===
 document.getElementById("start-btn")?.addEventListener("click", startGame);
 document.getElementById("restart-btn")?.addEventListener("click", startGame);
+document.getElementById("title-btn")?.addEventListener("click", showTitle);
 document.getElementById("resume-btn")?.addEventListener("click", togglePause);
 document.getElementById("pause-btn")?.addEventListener("click", togglePause);
 
@@ -651,8 +795,6 @@ function setupTitleCharacters() {
 
 resetBoard();
 setupTitleCharacters();
-const titleHighScore = document.getElementById("title-high-score");
-if (titleHighScore) titleHighScore.textContent = getHighScore().toLocaleString("ja-JP");
 updateHud();
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);

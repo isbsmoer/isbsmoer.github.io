@@ -76,7 +76,10 @@
                             <h3>TOP 3</h3>
                             <ol id="top-scores-list"></ol>
                         </div>
-                        <button id="restart-btn" class="primary-btn" type="button">もう一度遊ぶ</button>
+                        <div class="gameover-actions">
+                            <button id="restart-btn" class="primary-btn" type="button">もう一度遊ぶ</button>
+                            <button id="title-btn" class="secondary-btn" type="button">タイトルに戻る</button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -84,10 +87,10 @@
             <aside class="control-panel" aria-label="操作ボタン">
                 <div class="next-card side-next-card" aria-label="次のブロック">
                     <span class="score-label">NEXT</span>
-                    <canvas id="next-canvas" width="52" height="52"></canvas>
+                    <canvas id="next-canvas" width="72" height="72"></canvas>
                 </div>
                 <button class="control-btn rotate" data-action="rotate" type="button" aria-label="回転"><span class="control-icon">↻</span><span class="control-name">回転</span></button>
-                <button class="control-btn" data-action=    "left" type="button" aria-label="左に移動"><span class="control-icon">←</span><span class="control-name">左</span></button>
+                <button class="control-btn" data-action="left" type="button" aria-label="左に移動"><span class="control-icon">←</span><span class="control-name">左</span></button>
                 <button class="control-btn" data-action="right" type="button" aria-label="右に移動"><span class="control-icon">→</span><span class="control-name">右</span></button>
                 <button class="control-btn" data-action="down" type="button" aria-label="ソフトドロップ"><span class="control-icon">↓</span><span class="control-name">下</span></button>
                 <button class="control-btn hard" data-action="hard" type="button" aria-label="ハードドロップ"><span class="control-icon">⤓</span><span class="control-name">落とす</span></button>
