@@ -171,6 +171,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .control-name { font-size: clamp(9px, 2.6vw, 12px); font-weight: 900; }
 
 .overlay {
+    border: 2px solid var(--border-soft);
+    border-radius: 22px;
     position: absolute;
     inset: 0;
     z-index: 10;
