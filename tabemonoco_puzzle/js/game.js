@@ -9,11 +9,11 @@ const CHAIN_STEP_MS = 320; // 消去→落下のテンポ
 
 // === キャラクター定義（画像や名前を追加・変更しやすい） ===
 const CHARACTERS = [
-    { image: "./img/chara01.png", name: "キャラ1", color: "#FBBEBE" },
-    { image: "./img/chara02.png", name: "キャラ2", color: "#D26061" },
-    { image: "./img/chara03.png", name: "キャラ3", color: "#ECCF81" },
-    { image: "./img/chara04.png", name: "キャラ4", color: "#9AD67C" },
-    { image: "./img/chara05.png", name: "キャラ5", color: "#9256AC" }
+    { image: "./img/chara01.svg", name: "キャラ1", color: "#FBBEBE" },
+    { image: "./img/chara02.svg", name: "キャラ2", color: "#D26061" },
+    { image: "./img/chara03.svg", name: "キャラ3", color: "#ECCF81" },
+    { image: "./img/chara04.svg", name: "キャラ4", color: "#9AD67C" },
+    { image: "./img/chara05.svg", name: "キャラ5", color: "#9256AC" }
 ];
 
 // 子ぷよの相対位置（0:上, 1:右, 2:下, 3:左）
@@ -465,7 +465,7 @@ function draw() {
 
     if (chainText) {
         ctx.save();
-        ctx.globalAlpha = Math.min(1, chainText.age / 5, chainText.life / 14);
+        ctx.globalAlpha = Math.min(1, chainText.age / 5, chainText.life / (chainText.maxLife * 0.3));
         const scaleProgress = Math.min(1, chainText.age / 10);
         const scale = 1.25 - 0.25 * scaleProgress;
         const centerX = (COLS * cellSize) / 2;
