@@ -9,11 +9,11 @@ const CHAIN_STEP_MS = 320; // 消去→落下のテンポ
 
 // === キャラクター定義（画像や名前を追加・変更しやすい） ===
 const CHARACTERS = [
-    { image: "./img/chara01.png", name: "キャラ1", color: "#ff9aa8" },
-    { image: "./img/chara02.png", name: "キャラ2", color: "#ffd166" },
-    { image: "./img/chara03.png", name: "キャラ3", color: "#7bdcb5" },
-    { image: "./img/chara04.png", name: "キャラ4", color: "#82b1ff" },
-    { image: "./img/chara05.png", name: "キャラ5", color: "#cba6ff" }
+    { image: "./img/chara01.png", name: "キャラ1", color: "#FBBEBE" },
+    { image: "./img/chara02.png", name: "キャラ2", color: "#D26061" },
+    { image: "./img/chara03.png", name: "キャラ3", color: "#ECCF81" },
+    { image: "./img/chara04.png", name: "キャラ4", color: "#9AD67C" },
+    { image: "./img/chara05.png", name: "キャラ5", color: "#9256AC" }
 ];
 
 // 子ぷよの相対位置（0:上, 1:右, 2:下, 3:左）
@@ -40,7 +40,8 @@ let lastTime = 0;
 let dropAccumulator = 0;
 let cellSize = 0;
 let particles = [];
-let chainText = null; // { text, life }
+let ringEffects = [];
+let chainText = null; // { text, life, maxLife, age }
 let muted = false;
 let audioContext = null;
 
@@ -243,7 +244,7 @@ function resolveChains(chainCount) {
 
     groups.forEach(group => {
         group.cells.forEach(pos => {
-            createCellParticles(pos.x, pos.y, group.charIndex);
+            createCellParticles(pos.x, pos.y, group.charIndex, chainCount);
             board[pos.y][pos.x] = null;
             erasedCount++;
         });
@@ -256,9 +257,9 @@ function resolveChains(chainCount) {
     updateHud();
 
     if (chainCount >= 2) {
-        chainText = { text: `${chainCount} れんさ！`, life: 45 };
+        chainText = { text: `${chainCount} れんさ！`, life: 48, maxLife: 48, age: 0 };
     } else {
-        chainText = { text: "きえた！", life: 25 };
+        chainText = { text: "きえた！", life: 28, maxLife: 28, age: 0 };
     }
 
     playTone("clear", chainCount);
@@ -273,33 +274,58 @@ function resolveChains(chainCount) {
     }, CHAIN_STEP_MS);
 }
 
-function createCellParticles(px, py, charIndex) {
+function createCellParticles(px, py, charIndex, chainCount) {
     if (!ctx) return;
     const color = CHARACTERS[charIndex]?.color || "#ff8fa3";
-    for (let i = 0; i < 6; i++) {
+    const chainLevel = Math.min(chainCount - 1, 5);
+    const particleCount = 6 + chainLevel;
+    const spread = 1 + chainLevel * 0.08;
+    const x = (px + 0.5) * cellSize;
+    const y = (py + 0.5) * cellSize;
+
+    for (let i = 0; i < particleCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (1.4 + Math.random() * 1.8) * spread;
         particles.push({
-            x: (px + 0.5) * cellSize,
-            y: (py + 0.5) * cellSize,
-            vx: (Math.random() - 0.5) * 3.5,
-            vy: -Math.random() * 3 - 0.5,
-            life: 32,
-            size: 3 + Math.random() * 4,
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 22 + Math.random() * 8,
+            size: 1.8 + Math.random() * 2.7,
             color
         });
     }
+
+    ringEffects.push({
+        x,
+        y,
+        startRadius: cellSize * 0.12,
+        maxRadius: cellSize * (0.48 + chainLevel * 0.07),
+        life: 18,
+        maxLife: 18,
+        color
+    });
 }
 
 function updateParticles() {
     particles.forEach(particle => {
         particle.x += particle.vx;
         particle.y += particle.vy;
-        particle.vy += 0.14;
+        particle.vx *= 0.96;
+        particle.vy *= 0.96;
         particle.life--;
     });
     particles = particles.filter(particle => particle.life > 0);
 
+    ringEffects.forEach(ring => {
+        ring.life--;
+    });
+    ringEffects = ringEffects.filter(ring => ring.life > 0);
+
     if (chainText) {
         chainText.life--;
+        chainText.age++;
         if (chainText.life <= 0) chainText = null;
     }
 }
@@ -362,7 +388,7 @@ function drawGhostCell(px, py, charIndex) {
     ctx.restore();
 }
 
-function drawCell(px, py, charIndex) {
+function drawCell(px, py, charIndex, isActivePair = false) {
     if (!ctx || py < 0) return;
     const character = CHARACTERS[charIndex];
     const x = px * cellSize;
@@ -370,6 +396,12 @@ function drawCell(px, py, charIndex) {
     const padding = Math.max(1.5, cellSize * 0.05);
 
     ctx.save();
+    if (isActivePair) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.beginPath();
+        ctx.roundRect(x + 1.5, y + 1.5, cellSize - 3, cellSize - 3, Math.max(6, cellSize * 0.2));
+        ctx.fill();
+    }
     if (character && preloadedImages[charIndex] && preloadedImages[charIndex].naturalWidth > 0) {
         ctx.drawImage(preloadedImages[charIndex], x + padding, y + padding, cellSize - padding * 2, cellSize - padding * 2);
     } else {
@@ -398,7 +430,7 @@ function draw() {
 
     board.forEach((row, y) => {
         row.forEach((cell, x) => {
-            if (cell !== null) drawCell(x, y, cell);
+            if (cell !== null) drawCell(x, y, cell, false);
         });
     });
 
@@ -407,8 +439,20 @@ function draw() {
         ghostCells.forEach(c => drawGhostCell(c.x, c.y, c.charIndex));
 
         const activeCells = getCells(current);
-        activeCells.forEach(c => drawCell(c.x, c.y, c.charIndex));
+        activeCells.forEach(c => drawCell(c.x, c.y, c.charIndex, true));
     }
+
+    ringEffects.forEach(ring => {
+        const progress = 1 - ring.life / ring.maxLife;
+        ctx.save();
+        ctx.globalAlpha = (1 - progress) * 0.75;
+        ctx.strokeStyle = ring.color;
+        ctx.lineWidth = Math.max(1.5, cellSize * 0.055) * (1 - progress * 0.5);
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.startRadius + (ring.maxRadius - ring.startRadius) * progress, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+    });
 
     particles.forEach(particle => {
         ctx.globalAlpha = Math.min(1, particle.life / 20);
@@ -421,15 +465,21 @@ function draw() {
 
     if (chainText) {
         ctx.save();
-        ctx.globalAlpha = Math.min(1, chainText.life / 15);
+        ctx.globalAlpha = Math.min(1, chainText.age / 5, chainText.life / 14);
+        const scaleProgress = Math.min(1, chainText.age / 10);
+        const scale = 1.25 - 0.25 * scaleProgress;
+        const centerX = (COLS * cellSize) / 2;
+        const centerY = (ROWS * cellSize) / 2;
+        ctx.translate(centerX, centerY);
+        ctx.scale(scale, scale);
         ctx.font = `900 ${Math.max(18, cellSize * 0.6)}px 'Zen Maru Gothic', sans-serif`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.lineWidth = 5;
         ctx.strokeStyle = "#ffffff";
-        ctx.strokeText(chainText.text, (COLS * cellSize) / 2, (ROWS * cellSize) / 2);
+        ctx.strokeText(chainText.text, 0, 0);
         ctx.fillStyle = "#ff5c7c";
-        ctx.fillText(chainText.text, (COLS * cellSize) / 2, (ROWS * cellSize) / 2);
+        ctx.fillText(chainText.text, 0, 0);
         ctx.restore();
     }
 
@@ -553,11 +603,14 @@ function saveScore() {
 }
 
 function startGame() {
+    stopHold();
+    swipeStart = null;
     resetBoard();
     score = 0;
     clearedTotal = 0;
     level = 1;
     particles = [];
+    ringEffects = [];
     chainText = null;
     state = "playing";
     nextPiece = randomPiece();
@@ -569,10 +622,13 @@ function startGame() {
 }
 
 function showTitle() {
+    stopHold();
+    swipeStart = null;
     resetBoard();
     current = null;
     nextPiece = null;
     particles = [];
+    ringEffects = [];
     chainText = null;
     state = "title";
     hideOverlays();
@@ -583,6 +639,8 @@ function showTitle() {
 
 function endGame() {
     if (state === "gameover") return;
+    stopHold();
+    swipeStart = null;
     state = "gameover";
     playTone("gameover");
 
@@ -619,6 +677,8 @@ function hideOverlays() {
 
 function togglePause() {
     if (state === "playing") {
+        stopHold();
+        swipeStart = null;
         state = "paused";
         document.getElementById("pause-overlay")?.classList.add("active");
     } else if (state === "paused") {
@@ -714,6 +774,10 @@ if (canvas) {
     canvas.addEventListener("pointerdown", event => {
         event.preventDefault();
         swipeStart = { x: event.clientX, y: event.clientY, time: Date.now() };
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+        swipeStart = null;
     });
 
     canvas.addEventListener("pointerup", event => {

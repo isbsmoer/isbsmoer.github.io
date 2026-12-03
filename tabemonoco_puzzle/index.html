@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#fffaf2">
     <title>tabemonoco パズル</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -42,6 +44,13 @@
                         <div id="title-chars" class="title-chars" aria-label="キャラクター一覧"></div>
                         <p class="title-best">現在のハイスコア</p>
                         <p class="title-best-value"><span id="title-high-score">0</span> pt</p>
+                        <ul class="title-rules">
+                            <li>同じキャラをタテ・ヨコに4個以上つなげると消える</li>
+                            <li>落ちてきたキャラでつながると連鎖して高得点</li>
+                            <li>ボタン／←→・A/D移動、↓/Sで下へ。↑/W/X/Zで回転、Spaceで落下</li>
+                            <li>盤面タップで回転、スワイプで移動・下へスワイプで落下</li>
+                            <li>上端まで積み上がるとゲームオーバー</li>
+                        </ul>
                         <button id="start-btn" class="primary-btn" type="button">ゲームスタート</button>
                     </div>
                 </div>

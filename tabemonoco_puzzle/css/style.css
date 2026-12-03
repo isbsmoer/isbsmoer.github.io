@@ -1,14 +1,14 @@
 @charset "utf-8";
 
 :root {
-    --bg-main: #fffaf2;
-    --bg-board: #fff3e0;
+    --bg-main: #fff4f2;
+    --bg-board: #ffe4e0;
     --bg-card: #ffffff;
-    --border-soft: #f3d5b5;
+    --border-soft: #f3c2b5;
     --text-main: #4a3525;
     --text-sub: #8c6d53;
-    --accent-main: #ff8fa3;
-    --accent-sub: #ffd166;
+    --accent-main: #FBBEBE;
+    --accent-sub: #D26061;
     --grid-line: rgba(140, 109, 83, 0.14);
 }
 
@@ -16,8 +16,8 @@
 
 html, body {
     width: 100%;
-    height: 100dvh;
     height: 100vh;
+    height: 100dvh;
     margin: 0;
     overflow: hidden;
     overscroll-behavior: none;
@@ -28,10 +28,7 @@ html, body {
 }
 
 body {
-    background:
-        radial-gradient(circle at 10% 5%, rgba(255, 209, 102, 0.22), transparent 22%),
-        radial-gradient(circle at 90% 90%, rgba(255, 143, 163, 0.13), transparent 24%),
-        var(--bg-main);
+    background: var(--bg-main) url("../img/bg.webp") center / cover no-repeat;
     color: var(--text-main);
     font-family: "Zen Maru Gothic", sans-serif;
 }
@@ -39,8 +36,8 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; }
 
 .game-shell {
-    height: 100dvh;
     height: 100vh;
+    height: 100dvh;
     width: 100%;
     max-width: 760px;
     margin: 0 auto;
@@ -193,7 +190,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     box-shadow: 0 12px 30px rgba(140, 109, 83, .16);
     text-align: center;
 }
-.title-card { padding: clamp(12px, 3vh, 22px) 12px 14px; }
+.title-card { max-height: 100%; overflow-y: auto; padding: clamp(12px, 3vh, 22px) 12px 14px; }
 .title-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff1bf; color: #9a7441; font-size: 11px; font-weight: 900; }
 .title-card h1 { margin: 6px 0 4px; line-height: 1; }
 .title-card h1 span { display: block; color: var(--text-main); font-family: "Fredoka", sans-serif; font-size: clamp(28px, 8vw, 42px); }
@@ -202,6 +199,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .title-char { width: clamp(42px, 13vw, 58px); height: clamp(42px, 13vw, 58px); object-fit: contain; filter: drop-shadow(0 3px 2px rgba(140,109,83,.12)); }
 .title-best { margin: 4px 0 0; color: var(--text-sub); font-size: 11px; }
 .title-best-value { margin: 0 0 8px; color: var(--accent-main); font-family: "Fredoka", sans-serif; font-size: 20px; font-weight: 700; }
+.title-rules {
+    margin: 0 0 10px;
+    padding: 7px 9px 7px 25px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: #fffaf2;
+    color: var(--text-main);
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.35;
+}
+.title-rules li + li { margin-top: 2px; }
 .primary-btn {
     width: 100%; min-height: 48px;
     border: 0; border-radius: 14px;
@@ -226,7 +235,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pause-icon { width: 58px; height: 58px; display: grid; place-items: center; margin: auto; border-radius: 50%; background: #fff1bf; font-size: 26px; }
 .gameover-card { padding: 12px; }
 .gameover-card h2 { margin: 2px 0 8px; color: var(--accent-main); font-family: "Fredoka", sans-serif; }
-.new-record { display: none; width: fit-content; margin: 0 auto 3px; padding: 3px 8px; border-radius: 999px; background: var(--accent-sub); color: #80602c; font-family: "Fredoka", sans-serif; font-size: 10px; }
+.new-record {
+    display: none;
+    width: fit-content;
+    margin: 0 auto 3px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #fff1bf;
+    color: #80602c;
+    font-family: "Fredoka", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+}
 .new-record.show { display: block; }
 .result-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 6px; }
 .result-primary, .result-sub { border-radius: 12px; background: #fff8eb; padding: 7px 4px; }
@@ -243,10 +263,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-height: 620px) {
     .game-shell { grid-template-rows: 44px minmax(0, 1fr); padding-top: 2px; }
     .topbar { height: 44px; }
-    .title-card { padding: 8px 10px 10px; }
-    .title-chars { margin: 3px 0; }
-    .title-char { width: 40px; height: 40px; }
-    .title-card h1 { margin: 3px 0; }
+    .title-card { padding: 6px 8px 8px; }
+    .title-badge { padding: 3px 8px; font-size: 10px; }
+    .title-chars { margin: 2px 0; }
+    .title-char { width: 34px; height: 34px; }
+    .title-card h1 { margin: 2px 0; }
+    .title-card h1 span { font-size: clamp(25px, 7vw, 34px); }
+    .title-card h1 small { margin-top: 2px; font-size: 17px; }
+    .title-best { margin-top: 2px; font-size: 10px; }
+    .title-best-value { margin-bottom: 5px; font-size: 17px; }
+    .title-rules { margin-bottom: 7px; padding: 5px 7px 5px 22px; font-size: 10px; line-height: 1.25; }
+    .title-rules li + li { margin-top: 1px; }
+    .title-card .primary-btn { min-height: 42px; font-size: 14px; }
     .gameover-card { padding: 8px 10px; }
     .top-scores { margin-bottom: 5px; }
 }
