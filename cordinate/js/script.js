@@ -64,6 +64,27 @@ const WARDROBE_DATA = {
     ]
 };
 
+const CATEGORY_TASTES = {
+    tops: 'カジュアル',
+    outers: 'クラシック',
+    inners: 'シンプル',
+    pants: 'カジュアル',
+    skirts: 'ガーリー',
+    dresses: 'ガーリー',
+    socks: 'ポップ',
+    shoes: 'クラシック',
+    accessories: 'ポップ',
+    bags: 'カフェ',
+    hats: 'クラシック'
+};
+
+Object.entries(WARDROBE_DATA).forEach(([categoryKey, parts]) => {
+    parts.forEach((part, index) => {
+        part.rarity = part.rarity ?? (index % 3) + 1;
+        part.taste = part.taste ?? CATEGORY_TASTES[categoryKey];
+    });
+});
+
 const CATEGORIES = [
     { key: 'tops', label: 'トップス' },
     { key: 'outers', label: 'アウター' },
@@ -96,10 +117,119 @@ const SEASONS = [
 ];
 
 const CHALLENGES = [
-    { title: '放課後カフェコーデ', description: 'カフェに似合うふんわりガーリーなおしゃれを作ろう！', taste: 'カフェ' },
-    { title: 'きらきらステージ衣装', description: '星とピンクで輝くステージコーデに挑戦！', taste: 'ステージ' },
-    { title: '休日ピクニック', description: '春風を感じるパステルピクニックコーデを選んでね。', taste: 'ピクニック' },
-    { title: 'ポップパーティー', description: 'ビビッドなアクセサリーで楽しいパーティーコーデ！', taste: 'ポップ' }
+    {
+        id: 'after-school-cafe',
+        title: '放課後カフェコーデ',
+        description: 'カフェに似合うふんわりガーリーなおしゃれを作ろう！',
+        requiredCategories: ['tops', 'shoes'],
+        anyCategories: ['bags', 'hats'],
+        requiredBg: 'peach',
+        taste: 'カフェ',
+        minItems: 4
+    },
+    {
+        id: 'sparkling-stage',
+        title: 'きらきらステージ衣装',
+        description: '星とピンクで輝くステージコーデに挑戦！',
+        requiredCategories: ['accessories'],
+        anyCategories: ['skirts', 'dresses'],
+        anyBg: ['berry', 'lilac'],
+        requiredPattern: 'stars',
+        taste: 'ステージ',
+        minItems: 4
+    },
+    {
+        id: 'holiday-picnic',
+        title: '休日ピクニック',
+        description: '春風を感じるパステルピクニックコーデを選んでね。',
+        anyCategories: ['hats', 'bags'],
+        requiredSeason: 'spring',
+        requiredSeasonCount: 2,
+        anyBg: ['mint', 'sky'],
+        requiredPattern: 'check',
+        taste: 'ピクニック',
+        minItems: 4
+    },
+    {
+        id: 'pop-party',
+        title: 'ポップパーティー',
+        description: 'ビビッドなアクセサリーで楽しいパーティーコーデ！',
+        requiredCategories: ['accessories'],
+        anyCategories: ['hats', 'bags'],
+        requiredBg: 'lemon',
+        requiredPattern: 'hearts',
+        taste: 'ポップ',
+        minItems: 4
+    },
+    {
+        id: 'winter-cafe',
+        title: '冬のあったかカフェ',
+        description: '冬アイテムを3つ以上使ったぬくもりコーデにしよう。',
+        requiredCategories: ['outers'],
+        requiredSeason: 'winter',
+        requiredSeasonCount: 3,
+        requiredBg: 'sand',
+        taste: 'カフェ',
+        minItems: 4
+    },
+    {
+        id: 'rainy-day',
+        title: '雨の日のおでかけ',
+        description: 'ブルー系の背景と靴で雨の日も楽しく。',
+        requiredCategories: ['shoes'],
+        anyCategories: ['outers', 'hats'],
+        requiredBg: 'blue',
+        requiredPattern: 'dots',
+        taste: 'クラシック',
+        minItems: 3
+    },
+    {
+        id: 'school-day',
+        title: 'わくわく通学コーデ',
+        description: 'トップスとボトムスを合わせて元気に出発！',
+        requiredCategories: ['tops'],
+        anyCategories: ['pants', 'skirts'],
+        requiredSeason: 'spring',
+        requiredSeasonCount: 1,
+        requiredPattern: 'stripes',
+        taste: 'カジュアル',
+        minItems: 4
+    },
+    {
+        id: 'pastel-sweets',
+        title: 'パステルスイーツ',
+        description: 'やさしい色のワンピースとバッグで甘くまとめよう。',
+        requiredCategories: ['dresses'],
+        anyCategories: ['bags', 'accessories'],
+        anyBg: ['peach', 'lilac'],
+        requiredPattern: 'hearts',
+        taste: 'ガーリー',
+        minItems: 3
+    },
+    {
+        id: 'museum-date',
+        title: '美術館デート',
+        description: '落ち着いたアイテムを組み合わせて大人っぽく。',
+        requiredCategories: ['outers', 'shoes'],
+        requiredSeason: 'autumn',
+        requiredSeasonCount: 2,
+        requiredBg: 'lilac',
+        taste: 'クラシック',
+        minItems: 4
+    },
+    {
+        id: 'night-sky',
+        title: '星空のおさんぽ',
+        description: '星柄とあたたかなアイテムで夜のおさんぽへ。',
+        requiredCategories: ['outers'],
+        anyCategories: ['hats', 'accessories'],
+        requiredSeason: 'winter',
+        requiredSeasonCount: 2,
+        requiredBg: 'aurora',
+        requiredPattern: 'stars',
+        taste: 'シンプル',
+        minItems: 4
+    }
 ];
 
 let challengeIndex = 0;
@@ -107,9 +237,20 @@ let challengeIndex = 0;
 let activeCategory = 'tops';
 let activeSeason = 'all';
 let selectedItems = {};
+let characterGender = null;
 let backgroundColor = 'peach';
 let backgroundPattern = 'none';
 const STORAGE_KEY = 'atelier-cordinate-saves';
+const CLEARED_CHALLENGES_KEY = 'atelier-cordinate-cleared';
+const UNLOCKED_CONTENT_KEY = 'atelier-cordinate-unlocked';
+const SERIAL_CODE = 'MAGIC2026';
+const LEVELS = [
+    { level: 1, title: '見習いスタイリスト', threshold: 0 },
+    { level: 2, title: 'かけだしスタイリスト', threshold: 50 },
+    { level: 3, title: '人気スタイリスト', threshold: 130 },
+    { level: 4, title: 'トップスタイリスト', threshold: 240 },
+    { level: 5, title: '伝説のマジカルスタイリスト', threshold: 380 }
+];
 
 const seasonTabs = document.getElementById('seasonTabs');
 const categoryTabs = document.getElementById('categoryTabs');
@@ -123,6 +264,7 @@ const downloadButton = document.getElementById('downloadButton');
 const randomButton = document.getElementById('randomButton');
 const saveButton = document.getElementById('saveButton');
 const saveName = document.getElementById('saveName');
+const saveStatus = document.getElementById('saveStatus');
 const savedList = document.getElementById('savedList');
 const previewFrame = document.querySelector('.preview-frame');
 const backgroundOptions = document.getElementById('backgroundOptions');
@@ -141,6 +283,23 @@ const storyShareButton = document.getElementById('storyShareButton');
 const shareModal = document.getElementById('shareModal');
 const shareModalClose = document.getElementById('shareModalClose');
 const shareModalDownload = document.getElementById('shareModalDownload');
+const genderScreen = document.getElementById('genderScreen');
+const appShell = document.getElementById('appShell');
+const characterImage = document.getElementById('characterImage');
+const challengeProgress = document.getElementById('challengeProgress');
+const collectionCount = document.getElementById('collectionCount');
+const serialForm = document.getElementById('serialForm');
+const serialCode = document.getElementById('serialCode');
+const serialStatus = document.getElementById('serialStatus');
+const levelBox = document.getElementById('levelBox');
+const levelTitle = document.getElementById('levelTitle');
+const levelExp = document.getElementById('levelExp');
+const levelMeterFill = document.getElementById('levelMeterFill');
+const levelMessage = document.getElementById('levelMessage');
+
+let collectionFilter = 'all';
+let lastJudgement = null;
+let lastRenderedLevel = null;
 
 function getCategoryLabel(categoryKey) {
     return CATEGORIES.find((category) => category.key === categoryKey)?.label ?? categoryKey;
@@ -309,6 +468,17 @@ function createPartCard(part, noneLabel) {
     const isSelected = selectedEntry?.part.id === part.id;
     if (isSelected) card.classList.add('active');
 
+    const header = document.createElement('div');
+    header.className = 'part-card-header';
+    const rarity = document.createElement('span');
+    rarity.className = 'part-rarity';
+    rarity.textContent = '★'.repeat(part.rarity);
+    rarity.setAttribute('aria-label', `レア度 ${part.rarity}`);
+    const taste = document.createElement('span');
+    taste.className = 'part-taste';
+    taste.textContent = part.taste;
+    header.append(rarity, taste);
+
     const variants = part.variants ?? [];
     const selectedVariantId = isSelected
         ? selectedEntry.variantId
@@ -342,7 +512,7 @@ function createPartCard(part, noneLabel) {
 
     selectButton.append(art, name);
     selectButton.addEventListener('click', () => selectPart(part, selectedVariant));
-    card.appendChild(selectButton);
+    card.append(header, selectButton);
 
     if (variants.length > 0) {
         const variantOptions = document.createElement('div');
@@ -368,6 +538,7 @@ function createPartCard(part, noneLabel) {
 }
 
 function selectPart(part, variant) {
+    invalidateJudgement();
     if (part) {
         setSelectedPart(activeCategory, part, true, variant?.id);
     } else {
@@ -439,6 +610,7 @@ function renderSelectedList() {
         toggle.textContent = entry.visible ? 'ON' : 'OFF';
         toggle.setAttribute('aria-label', `${part.name}の表示を切り替え`);
         toggle.addEventListener('click', () => {
+            invalidateJudgement();
             entry.visible = !entry.visible;
             renderPreview();
             renderParts();
@@ -461,6 +633,7 @@ function renderSelectedList() {
         remove.textContent = '×';
         remove.setAttribute('aria-label', `${part.name}を外す`);
         remove.addEventListener('click', () => {
+            invalidateJudgement();
             delete selectedItems[category.key];
             renderPreview();
             renderParts();
@@ -506,6 +679,10 @@ function cssColor(name) {
     return styles.getPropertyValue(name).trim();
 }
 
+function isLimitedContentUnlocked() {
+    return localStorage.getItem(UNLOCKED_CONTENT_KEY) === 'true';
+}
+
 function drawExportBackground(context, width, height) {
     const colorNames = {
         peach: '--background-peach',
@@ -515,7 +692,8 @@ function drawExportBackground(context, width, height) {
         sand: '--background-sand',
         berry: '--background-berry',
         sky: '--background-sky',
-        lemon: '--background-lemon'
+        lemon: '--background-lemon',
+        aurora: '--background-aurora'
     };
 
     context.fillStyle = cssColor(colorNames[backgroundColor] || '--background-peach');
@@ -596,7 +774,8 @@ function renderAppearanceOptions() {
         ['sand', 'サンド'],
         ['berry', 'ベリー'],
         ['sky', 'スカイ'],
-        ['lemon', 'レモン']
+        ['lemon', 'レモン'],
+        ['aurora', 'オーロラ']
     ];
 
     backgroundOptions.replaceChildren();
@@ -605,8 +784,12 @@ function renderAppearanceOptions() {
         button.type = 'button';
         button.className = `option-button color-swatch background-${key}${backgroundColor === key ? ' active' : ''}`;
         button.title = label;
-        button.setAttribute('aria-label', `${label}背景`);
+        const isLocked = key === 'aurora' && !isLimitedContentUnlocked();
+        button.disabled = isLocked;
+        button.setAttribute('aria-label', `${label}背景${isLocked ? '（合言葉で解放）' : ''}`);
+        if (isLocked) button.textContent = '🔒';
         button.addEventListener('click', () => {
+            invalidateJudgement();
             backgroundColor = key;
             previewFrame.className = `preview-frame${backgroundPattern === 'none' ? '' : ` pattern-${backgroundPattern}`}`;
             previewFrame.classList.add(`background-${key}`);
@@ -618,7 +801,8 @@ function renderAppearanceOptions() {
                 sand: '--background-sand',
                 berry: '--background-berry',
                 sky: '--background-sky',
-                lemon: '--background-lemon'
+                lemon: '--background-lemon',
+                aurora: '--background-aurora'
             }[key]);
             renderAppearanceOptions();
         });
@@ -641,6 +825,7 @@ function renderAppearanceOptions() {
         button.className = `option-button${backgroundPattern === key ? ' active' : ''}`;
         button.textContent = label;
         button.addEventListener('click', () => {
+            invalidateJudgement();
             backgroundPattern = key;
             previewFrame.classList.remove('pattern-dots', 'pattern-check', 'pattern-stripes', 'pattern-hearts', 'pattern-stars');
             if (key === 'dots') previewFrame.classList.add('pattern-dots');
@@ -656,7 +841,8 @@ function renderAppearanceOptions() {
                 sand: '--background-sand',
                 berry: '--background-berry',
                 sky: '--background-sky',
-                lemon: '--background-lemon'
+                lemon: '--background-lemon',
+                aurora: '--background-aurora'
             }[backgroundColor]);
             renderAppearanceOptions();
         });
@@ -665,6 +851,7 @@ function renderAppearanceOptions() {
 }
 
 function randomCoordinate() {
+    invalidateJudgement();
     randomButton.classList.remove('is-spinning');
     void randomButton.offsetWidth;
     randomButton.classList.add('is-spinning');
@@ -698,23 +885,115 @@ function renderChallenge() {
     challengeResult.textContent = '';
     challengeStamp.textContent = '';
     challengeStamp.classList.remove('achieved');
+    renderChallengeProgress();
+}
+
+function getClearedChallengeIds() {
+    try {
+        const clearedIds = JSON.parse(localStorage.getItem(CLEARED_CHALLENGES_KEY) || '[]');
+        return Array.isArray(clearedIds) ? clearedIds : [];
+    } catch {
+        return [];
+    }
+}
+
+function renderChallengeProgress() {
+    const knownChallengeIds = new Set(CHALLENGES.map((challenge) => challenge.id));
+    const clearedCount = new Set(getClearedChallengeIds().filter((id) => knownChallengeIds.has(id))).size;
+    challengeProgress.textContent = `(${clearedCount} / ${CHALLENGES.length} クリア)`;
+}
+
+function invalidateJudgement() {
+    if (!lastJudgement) return;
+    lastJudgement = null;
+    challengeStamp.textContent = '';
+    challengeStamp.classList.remove('achieved');
+    challengeResult.textContent = 'コーデが変更されました。判定し直してね。';
 }
 
 function judgeChallenge() {
     const challenge = CHALLENGES[challengeIndex];
-    const itemCount = Object.keys(selectedItems).length;
+    const selectedEntries = Object.entries(selectedItems).filter(([, entry]) => Boolean(entry.part));
+    const selectedCategories = new Set(selectedEntries.map(([category]) => category));
+    const minItems = Math.max(0, challenge.minItems ?? 4);
+    const itemPoints = minItems === 0 ? 25 : 25 * Math.min(selectedEntries.length / minItems, 1);
+    const categoryConditions = [
+        ...(challenge.requiredCategories || []).map((category) => ({
+            passed: selectedCategories.has(category),
+            hint: `${getCategoryLabel(category)}を選ぼう`
+        }))
+    ];
+    if (challenge.anyCategories?.length) {
+        categoryConditions.push({
+            passed: challenge.anyCategories.some((category) => selectedCategories.has(category)),
+            hint: `${challenge.anyCategories.map(getCategoryLabel).join('・')}のどれかを選ぼう`
+        });
+    }
+    const categoryPoints = categoryConditions.length
+        ? 25 * categoryConditions.filter((condition) => condition.passed).length / categoryConditions.length
+        : 25;
+
+    const conditionChecks = [];
+    if (challenge.requiredSeason) {
+        const seasonalCount = selectedEntries.filter(([, entry]) =>
+            entry.part.seasons?.includes(challenge.requiredSeason)
+        ).length;
+        const requiredCount = challenge.requiredSeasonCount ?? 1;
+        const seasonLabel = SEASONS.find((season) => season.key === challenge.requiredSeason)?.label || challenge.requiredSeason;
+        conditionChecks.push({
+            passed: seasonalCount >= requiredCount,
+            hint: `${seasonLabel}アイテムを${requiredCount}つ以上選ぼう`
+        });
+    }
+    if (challenge.requiredBg) {
+        conditionChecks.push({ passed: backgroundColor === challenge.requiredBg, hint: '指定の背景カラーにしよう' });
+    }
+    if (challenge.anyBg?.length) {
+        const allowedBackgrounds = Array.isArray(challenge.anyBg) ? challenge.anyBg : [challenge.anyBg];
+        conditionChecks.push({ passed: allowedBackgrounds.includes(backgroundColor), hint: 'お題に合う背景カラーを選ぼう' });
+    }
+    if (challenge.requiredPattern) {
+        conditionChecks.push({
+            passed: backgroundPattern === challenge.requiredPattern,
+            hint: 'お題に合う背景パターンを選ぼう'
+        });
+    }
+    const conditionPoints = conditionChecks.length
+        ? 30 * conditionChecks.filter((condition) => condition.passed).length / conditionChecks.length
+        : 30;
     const hasTasteMatch = saveTaste.value === challenge.taste;
-    const achieved = itemCount >= 4 || hasTasteMatch;
+    const score = Math.round(
+        itemPoints
+        + (hasTasteMatch ? 20 : 0)
+        + categoryPoints
+        + conditionPoints
+    );
+    const rank = score >= 85 ? 'S' : score >= 60 ? 'A' : 'B';
+    const stars = rank === 'S' ? '★★★' : rank === 'A' ? '★★' : '★';
+    const hints = [];
+
+    if (selectedEntries.length < minItems) hints.push(`あと${minItems - selectedEntries.length}アイテム選ぼう`);
+    if (!hasTasteMatch) hints.push(`テイストを「${challenge.taste}」にしよう`);
+    categoryConditions.forEach((condition) => {
+        if (!condition.passed) hints.push(condition.hint);
+    });
+    conditionChecks.forEach((condition) => {
+        if (!condition.passed) hints.push(condition.hint);
+    });
+
+    lastJudgement = { rank, stars, score, challengeTitle: challenge.title, challengeId: challenge.id };
     challengeStamp.classList.remove('achieved');
     void challengeStamp.offsetWidth;
     challengeStamp.classList.add('achieved');
+    challengeStamp.textContent = `${rank} ${stars}`;
+    challengeStamp.setAttribute('aria-label', `${rank}ランク ${score}点`);
+    challengeResult.textContent = `${score}点！ ${rank === 'S' ? '最高のコーデ！' : rank === 'A' ? 'すてきなコーデ！' : 'もっと素敵にできそう！'} ヒント：${hints[0] || '別のお題にも挑戦してみよう'}`;
 
-    if (achieved) {
-        challengeStamp.textContent = '達成!';
-        challengeResult.textContent = `${challenge.title}クリア！ とってもステキなコーデです ♡`;
-    } else {
-        challengeStamp.textContent = '挑戦';
-        challengeResult.textContent = 'あと少し！アクセサリーやバッグも合わせてみよう ✦';
+    if (score >= 60) {
+        const clearedIds = new Set(getClearedChallengeIds());
+        clearedIds.add(challenge.id);
+        localStorage.setItem(CLEARED_CHALLENGES_KEY, JSON.stringify([...clearedIds]));
+        renderChallengeProgress();
     }
 }
 
@@ -726,6 +1005,30 @@ function getSavedCoordinates() {
     }
 }
 
+function getCoordinateSignature(coordinate) {
+    const items = coordinate.items || {};
+    const categories = Object.keys(items).sort();
+    const categorySet = new Set(categories);
+    const storedOrder = Array.isArray(coordinate.layerOrder) ? coordinate.layerOrder : layerOrder;
+    const orderedCategories = [...new Set(storedOrder.filter((category) => categorySet.has(category)))];
+    const missingCategories = categories.filter((category) => !orderedCategories.includes(category));
+    const normalizedItems = categories.map((category) => {
+        const entry = items[category] || {};
+        const isLegacyShortsVariant = category === 'pants' && entry.partId === 'pants_03';
+        const partId = isLegacyShortsVariant ? 'pants_02' : entry.partId ?? entry.part?.id ?? null;
+        const variantId = isLegacyShortsVariant ? 'pants_02_lightblue' : entry.variantId ?? null;
+        return [category, partId, variantId, entry.visible !== false];
+    });
+
+    return JSON.stringify({
+        gender: coordinate.gender || 'girl',
+        backgroundColor: coordinate.backgroundColor || 'peach',
+        backgroundPattern: coordinate.backgroundPattern || 'none',
+        items: normalizedItems,
+        layerOrder: [...orderedCategories, ...missingCategories]
+    });
+}
+
 function saveCoordinate() {
     const now = new Date();
     const saved = getSavedCoordinates();
@@ -735,6 +1038,11 @@ function saveCoordinate() {
         name: saveName.value.trim() || dateName,
         memo: saveMemo.value.trim(),
         taste: saveTaste.value,
+        gender: characterGender,
+        rank: lastJudgement?.rank ?? null,
+        stars: lastJudgement?.stars ?? null,
+        score: lastJudgement?.score ?? null,
+        challengeTitle: lastJudgement?.challengeTitle ?? null,
         createdAt: now.toISOString(),
         backgroundColor,
         backgroundPattern,
@@ -747,10 +1055,19 @@ function saveCoordinate() {
         )
     };
 
+    saveStatus.classList.remove('error');
+    const signature = getCoordinateSignature(item);
+    if (saved.some((savedItem) => getCoordinateSignature(savedItem) === signature)) {
+        saveStatus.classList.add('error');
+        saveStatus.textContent = '同じコーディネートはすでに保存されています。';
+        return;
+    }
+
     saved.unshift(item);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     saveName.value = '';
     saveMemo.value = '';
+    saveStatus.textContent = 'コーデをコレクションに保存しました！';
     renderSavedCoordinates();
 }
 
@@ -759,6 +1076,18 @@ function findPart(categoryKey, partId) {
 }
 
 function loadCoordinate(saved) {
+    if (saved.gender === 'boy' || saved.gender === 'girl') {
+        setCharacterGender(saved.gender);
+    }
+    lastJudgement = saved.rank
+        ? {
+            rank: saved.rank,
+            stars: saved.stars,
+            score: saved.score,
+            challengeTitle: saved.challengeTitle,
+            challengeId: null
+        }
+        : null;
     selectedItems = {};
     Object.entries(saved.items || {}).forEach(([categoryKey, entry]) => {
         const isLegacyShortsVariant = categoryKey === 'pants' && entry.partId === 'pants_03';
@@ -775,7 +1104,9 @@ function loadCoordinate(saved) {
         layerOrder.splice(innersIndex, 1);
         layerOrder.splice(dressesIndex, 0, 'inners');
     }
-    backgroundColor = saved.backgroundColor || 'peach';
+    backgroundColor = saved.backgroundColor === 'aurora' && !isLimitedContentUnlocked()
+        ? 'peach'
+        : saved.backgroundColor || 'peach';
     backgroundPattern = saved.backgroundPattern || 'none';
     previewFrame.className = 'preview-frame';
     if (backgroundPattern === 'dots') previewFrame.classList.add('pattern-dots');
@@ -792,7 +1123,8 @@ function loadCoordinate(saved) {
         sand: '--background-sand',
         berry: '--background-berry',
         sky: '--background-sky',
-        lemon: '--background-lemon'
+        lemon: '--background-lemon',
+        aurora: '--background-aurora'
     }[backgroundColor]);
     renderAppearanceOptions();
     renderParts();
@@ -802,16 +1134,24 @@ function loadCoordinate(saved) {
 function renderSavedCoordinates() {
     savedList.replaceChildren();
     const saved = getSavedCoordinates();
+    collectionCount.textContent = `${saved.length} 枚`;
+    renderLevelBox(saved);
 
-    if (saved.length === 0) {
+    const filteredSaved = collectionFilter === 'all'
+        ? saved
+        : saved.filter((item) => item.rank === collectionFilter);
+
+    if (filteredSaved.length === 0) {
         const empty = document.createElement('span');
         empty.className = 'selected-empty';
-        empty.textContent = '保存済みコーデはありません';
+        empty.textContent = saved.length === 0
+            ? '保存済みコーデはありません'
+            : 'このランクのコーデはありません';
         savedList.appendChild(empty);
         return;
     }
 
-    saved.forEach((item) => {
+    filteredSaved.forEach((item) => {
         const card = document.createElement('div');
         card.className = 'saved-card fashion-card';
         card.setAttribute('role', 'button');
@@ -844,7 +1184,30 @@ function renderSavedCoordinates() {
         const memo = document.createElement('span');
         memo.className = 'saved-memo';
         memo.textContent = item.memo || 'ひとことメモなし';
-        body.append(name, meta, memo);
+
+        const result = document.createElement('div');
+        result.className = 'saved-card-result';
+        if (item.rank && item.stars) {
+            const rank = document.createElement('span');
+            rank.className = `rank-badge rank-${item.rank}`;
+            rank.textContent = `${item.rank} ${item.stars}`;
+            result.appendChild(rank);
+        } else {
+            const unranked = document.createElement('span');
+            unranked.className = 'rank-badge rank-B';
+            unranked.textContent = '未判定';
+            result.appendChild(unranked);
+        }
+        const score = document.createElement('span');
+        score.textContent = item.score === null || item.score === undefined ? '—点' : `${item.score}点`;
+        result.appendChild(score);
+        if (item.challengeTitle) {
+            const challenge = document.createElement('span');
+            challenge.className = 'saved-challenge';
+            challenge.textContent = item.challengeTitle;
+            result.appendChild(challenge);
+        }
+        body.append(name, meta, result, memo);
 
         const remove = document.createElement('button');
         remove.type = 'button';
@@ -860,6 +1223,53 @@ function renderSavedCoordinates() {
         savedList.appendChild(card);
     });
 }
+
+function renderLevelBox(saved) {
+    const experience = saved.reduce((total, item) => {
+        if (item.rank === 'S') return total + 30;
+        if (item.rank === 'A') return total + 15;
+        if (item.rank === 'B') return total + 5;
+        return total;
+    }, 0);
+    const currentLevelIndex = LEVELS.reduce((index, level, candidateIndex) =>
+        experience >= level.threshold ? candidateIndex : index, 0);
+    const currentLevel = LEVELS[currentLevelIndex];
+    const nextLevel = LEVELS[currentLevelIndex + 1];
+    const progress = nextLevel
+        ? ((experience - currentLevel.threshold) / (nextLevel.threshold - currentLevel.threshold)) * 100
+        : 100;
+    const remaining = nextLevel ? Math.max(0, nextLevel.threshold - experience) : 0;
+
+    levelTitle.textContent = `Lv.${currentLevel.level} ${currentLevel.title}`;
+    levelExp.textContent = `${experience} EXP`;
+    levelMeterFill.style.width = `${progress}%`;
+    levelBox.querySelector('.level-meter').setAttribute('aria-valuenow', String(Math.round(progress)));
+    levelBox.querySelector('.level-meter').setAttribute('aria-valuetext', `${Math.round(progress)}%`);
+
+    if (lastRenderedLevel !== null && currentLevel.level > lastRenderedLevel) {
+        levelBox.classList.remove('level-up');
+        void levelBox.offsetWidth;
+        levelBox.classList.add('level-up');
+        levelMessage.textContent = `レベルアップ！ ${currentLevel.title}になったよ！`;
+    } else {
+        levelMessage.textContent = nextLevel
+            ? `次のレベルまであと${remaining} EXP`
+            : '最高レベル達成！';
+    }
+    lastRenderedLevel = currentLevel.level;
+}
+
+document.querySelectorAll('.collection-filter').forEach((button) => {
+    button.addEventListener('click', () => {
+        collectionFilter = button.dataset.rank;
+        document.querySelectorAll('.collection-filter').forEach((filterButton) => {
+            const isActive = filterButton === button;
+            filterButton.classList.toggle('active', isActive);
+            filterButton.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        renderSavedCoordinates();
+    });
+});
 
 async function downloadPng() {
     const canvas = document.getElementById('exportCanvas');
@@ -883,6 +1293,9 @@ async function downloadPng() {
     const padding = Math.round(Math.min(width, height) * paddingRatio);
     const drawWidth = width - padding * 2;
     const drawHeight = height - padding * 2;
+
+    const baseImage = await loadImage(characterImage.src);
+    if (baseImage) context.drawImage(baseImage, padding, padding, drawWidth, drawHeight);
 
     for (const categoryKey of layerOrder) {
         const entry = selectedItems[categoryKey];
@@ -927,6 +1340,17 @@ async function createStoryBlob() {
     context.font = `600 72px ${cssColor('--font_en')}`;
     context.textAlign = 'center';
     context.fillText('MY MAGICAL CODE', width / 2, 170);
+
+    const baseImage = await loadImage(characterImage.src);
+    if (baseImage) {
+        context.drawImage(
+            baseImage,
+            frameInset + 70,
+            frameInset + 250,
+            width - (frameInset + 70) * 2,
+            height - frameInset * 2 - 560
+        );
+    }
 
     for (const categoryKey of layerOrder) {
         const entry = selectedItems[categoryKey];
@@ -977,7 +1401,22 @@ async function shareToStory() {
     shareModal.hidden = false;
 }
 
+function setCharacterGender(gender) {
+    characterGender = gender;
+    characterImage.src = gender === 'boy' ? 'img/boy.svg' : 'img/girl.png';
+    characterImage.alt = gender === 'boy' ? '男の子のイラスト' : '女の子のイラスト';
+}
+
+document.querySelectorAll('.gender-option').forEach((button) => {
+    button.addEventListener('click', () => {
+        setCharacterGender(button.dataset.gender);
+        genderScreen.hidden = true;
+        appShell.hidden = false;
+    });
+});
+
 resetButton.addEventListener('click', () => {
+    invalidateJudgement();
     selectedItems = {};
     layerOrder = ['socks', 'shoes', 'pants', 'skirts', 'dresses', 'inners', 'tops', 'outers', 'accessories', 'bags', 'hats'];
     backgroundColor = 'peach';
@@ -989,6 +1428,7 @@ resetButton.addEventListener('click', () => {
     renderParts();
 });
 
+saveTaste.addEventListener('change', invalidateJudgement);
 randomButton.addEventListener('click', randomCoordinate);
 saveButton.addEventListener('click', saveCoordinate);
 downloadButton.addEventListener('click', downloadPng);
@@ -1002,6 +1442,20 @@ shareModalClose.addEventListener('click', () => {
     shareModal.hidden = true;
 });
 shareModalDownload.addEventListener('click', shareToStory);
+serialForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    serialStatus.classList.remove('error');
+    if (serialCode.value.trim().toUpperCase() !== SERIAL_CODE) {
+        serialStatus.classList.add('error');
+        serialStatus.textContent = '合言葉が違うみたい。もう一度確認してね。';
+        return;
+    }
+
+    localStorage.setItem(UNLOCKED_CONTENT_KEY, 'true');
+    serialCode.value = '';
+    serialStatus.textContent = '限定背景「オーロラ」を解放しました！';
+    renderAppearanceOptions();
+});
 
 renderSeasons();
 renderTabs();
@@ -1010,3 +1464,6 @@ renderPreview();
 renderAppearanceOptions();
 renderSavedCoordinates();
 renderChallenge();
+if (isLimitedContentUnlocked()) {
+    serialStatus.textContent = '合言葉で限定背景を解放済みです。';
+}

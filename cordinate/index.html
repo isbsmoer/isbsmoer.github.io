@@ -11,7 +11,25 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="app-shell">
+    <main class="gender-screen" id="genderScreen" aria-labelledby="genderHeading">
+        <div class="gender-card">
+            <p class="section-kicker">MAGICAL DRESS UP</p>
+            <h1 id="genderHeading">どちらの子でコーデする？</h1>
+            <p>好きなキャラクターを選んで、着せ替えをはじめよう。</p>
+            <div class="gender-options">
+                <button class="gender-option" type="button" data-gender="boy">
+                    <img src="img/boy.svg" alt="">
+                    <span>男の子</span>
+                </button>
+                <button class="gender-option" type="button" data-gender="girl">
+                    <img src="img/girl.png" alt="">
+                    <span>女の子</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div class="app-shell" id="appShell" hidden>
         <aside class="sidebar" aria-label="アプリ操作">
             <header class="brand">
                 <div class="brand-mark" aria-hidden="true">AC</div>
@@ -20,6 +38,16 @@
                     <h1>Magical Cordinate</h1>
                 </div>
             </header>
+            <section class="level-box" id="levelBox" aria-label="スタイリストレベル">
+                <div class="level-heading">
+                    <strong id="levelTitle">Lv.1 見習いスタイリスト</strong>
+                    <span id="levelExp">0 EXP</span>
+                </div>
+                <div class="level-meter" role="progressbar" aria-label="次のレベルまでの経験値" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="levelMeterFill"></span>
+                </div>
+                <p id="levelMessage" aria-live="polite">次のレベルまであと50 EXP</p>
+            </section>
             <p class="app-description">好きなパーツを重ねて、あなただけのコーディネートを作ろう。</p>
 
             <div class="sidebar-actions">
@@ -50,7 +78,11 @@
                     <option value="カフェ">カフェ</option>
                     <option value="ステージ">ステージ</option>
                     <option value="ピクニック">ピクニック</option>
+                    <option value="カジュアル">カジュアル</option>
+                    <option value="クラシック">クラシック</option>
+                    <option value="シンプル">シンプル</option>
                 </select>
+                <p class="save-status" id="saveStatus" aria-live="polite"></p>
             </section>
         </aside>
 
@@ -70,7 +102,7 @@
                 <div class="frame-decoration frame-decoration-left" aria-hidden="true"></div>
                 <div class="frame-decoration frame-decoration-right" aria-hidden="true"></div>
                 <div class="character-stage" id="characterStage" aria-live="polite">
-                    <img src="img/girl.png" alt="女の子のイラスト">
+                    <img src="img/girl.png" alt="女の子のイラスト" id="characterImage">
                     <div class="clothing-layers" id="clothingLayers"></div>
                 </div>
             </section>
@@ -91,6 +123,7 @@
                     <div>
                         <p class="section-kicker">TODAY'S CHALLENGE</p>
                         <h3 id="challengeHeading">今日のお題</h3>
+                        <span class="challenge-progress" id="challengeProgress"></span>
                     </div>
                     <span class="challenge-stamp" id="challengeStamp" aria-live="polite"></span>
                 </div>
@@ -119,6 +152,14 @@
                 <p class="section-kicker">WARDROBE</p>
                 <h2>アイテムを選ぶ</h2>
             </div>
+            <form class="serial-form" id="serialForm">
+                <label for="serialCode">合言葉を入力</label>
+                <div class="serial-row">
+                    <input id="serialCode" type="text" autocomplete="off" placeholder="シリアルコード">
+                    <button type="submit">解放</button>
+                </div>
+                <p id="serialStatus" aria-live="polite"></p>
+            </form>
             <div class="season-tabs" id="seasonTabs" role="tablist" aria-label="季節"></div>
             <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="アイテムカテゴリー"></div>
             <div class="parts-grid" id="partsGrid" role="tabpanel"></div>
@@ -144,9 +185,27 @@
                 <button class="story-share-button" id="storyShareButton" type="button">Instagramストーリーズで共有</button>
             </section>
             <section class="saved-panel" aria-labelledby="savedHeading">
-                <h3 id="savedHeading">保存したコーデ</h3>
+                <div class="collection-heading">
+                    <h3 id="savedHeading">コーデコレクション</h3>
+                    <span id="collectionCount">0 枚</span>
+                </div>
+                <div class="collection-filters" role="group" aria-label="ランクで絞り込み">
+                    <button class="collection-filter active" type="button" data-rank="all" aria-pressed="true">すべて</button>
+                    <button class="collection-filter" type="button" data-rank="S" aria-pressed="false">★★★</button>
+                    <button class="collection-filter" type="button" data-rank="A" aria-pressed="false">★★</button>
+                    <button class="collection-filter" type="button" data-rank="B" aria-pressed="false">★</button>
+                </div>
                 <div class="saved-list" id="savedList"></div>
             </section>
+            <nav class="creator-links" aria-label="クリエイターリンク">
+                <a href="https://booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH</a>
+                <a href="https://store.line.me/stickershop/" target="_blank" rel="noopener noreferrer">LINEスタンプ</a>
+                <a href="https://www.ac-illust.com/" target="_blank" rel="noopener noreferrer">イラストAC</a>
+            </nav>
+            <aside class="ad-slot" aria-label="広告掲載スペース">
+                <span>広告スペース</span>
+                <small>クリエイター・ショップのご案内</small>
+            </aside>
         </aside>
     </div>
 

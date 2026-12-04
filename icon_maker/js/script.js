@@ -4,39 +4,56 @@ const PARTS_DATA = {
         label: "体",
         required: true,
         items: [
-            { path: "img/cloth.png", label: "服" }
+            { path: 'img/cloth.png', label: '服' },
+            { path: 'img/cloth_02.png', label: '服' },
+            { path: 'img/cloth_03.png', label: '服' }
         ]
     },
     frontHair: {
         englishLabel: "Front Hair",
         label: "前髪",
         required: true,
+        allowNone: true,
+        noneLabel: "前髪なし",
         items: [
-            { path: "img/front_hair.png", label: "前髪" },
-            { path: "img/front_hair_02.png", label: "前髪" },
-            { path: "img/front_hair_03.png", label: "前髪" },
-            { path: "img/front_hair_04.png", label: "前髪" },
-            { path: "img/front_hair_05.png", label: "前髪" },
-            { path: "img/front_hair_06.png", label: "前髪" },
-            { path: "img/front_hair_07.png", label: "前髪" }
+            { path: 'img/front_hair.png', label: '前髪' },
+            { path: 'img/front_hair_02.png', label: '前髪' },
+            { path: 'img/front_hair_03.png', label: '前髪' },
+            { path: 'img/front_hair_04.png', label: '前髪' },
+            { path: 'img/front_hair_05.png', label: '前髪' },
+            { path: 'img/front_hair_06.png', label: '前髪' },
+            { path: 'img/front_hair_07.png', label: '前髪' },
+            { path: 'img/front_hair_08.png', label: '前髪' },
+            { path: 'img/front_hair_09.png', label: '前髪' },
+            { path: 'img/front_hair_10.png', label: '前髪' },
+            { path: 'img/front_hair_11.png', label: '前髪' },
+            { path: 'img/front_hair_12.png', label: '前髪' }
         ]
     },
     backHair: {
         englishLabel: "Back Hair",
         label: "後ろ髪",
         required: true,
+        allowNone: true,
+        noneLabel: "後ろ髪なし",
         items: [
-            { path: "img/back_hair.png", label: "後ろ髪" },
-            { path: "img/back_hair_02.png", label: "後ろ髪" },
-            { path: "img/back_hair_03.png", label: "後ろ髪" },
-            { path: "img/back_hair_04.png", label: "後ろ髪" },
-            { path: "img/back_hair_05.png", label: "後ろ髪" },
-            { path: "img/back_hair_06.png", label: "後ろ髪" },
-            { path: "img/back_hair_07.png", label: "後ろ髪" },
-            { path: "img/back_hair_08.png", label: "後ろ髪" },
-            { path: "img/back_hair_10.png", label: "後ろ髪" },
-            { path: "img/back_hair_11.png", label: "後ろ髪" },
-            { path: "img/back_hair_13.png", label: "後ろ髪" }
+            { path: 'img/back_hair.png', label: '後ろ髪' },
+            { path: 'img/back_hair_02.png', label: '後ろ髪' },
+            { path: 'img/back_hair_03.png', label: '後ろ髪' },
+            { path: 'img/back_hair_04.png', label: '後ろ髪' },
+            { path: 'img/back_hair_05.png', label: '後ろ髪' },
+            { path: 'img/back_hair_06.png', label: '後ろ髪' },
+            { path: 'img/back_hair_07.png', label: '後ろ髪' },
+            { path: 'img/back_hair_08.png', label: '後ろ髪' },
+            { path: 'img/back_hair_09.png', label: '後ろ髪' },
+            { path: 'img/back_hair_10.png', label: '後ろ髪' },
+            { path: 'img/back_hair_11.png', label: '後ろ髪' },
+            { path: 'img/back_hair_12.png', label: '後ろ髪' },
+            { path: 'img/back_hair_13.png', label: '後ろ髪' },
+            { path: 'img/back_hair_14.png', label: '後ろ髪' },
+            { path: 'img/back_hair_15.png', label: '後ろ髪' },
+            { path: 'img/back_hair_16.png', label: '後ろ髪' },
+            { path: 'img/back_hair_17.png', label: '後ろ髪' },
         ]
     },
     nose: {
@@ -44,11 +61,11 @@ const PARTS_DATA = {
         label: "鼻",
         required: true,
         items: [
-            { path: "img/nose.png", label: "鼻" },
-            { path: "img/nose_02.png", label: "鼻" },
-            { path: "img/nose_03.png", label: "鼻" },
-            { path: "img/nose_04.png", label: "鼻" },
-            { path: "img/nose_05.png", label: "鼻" }
+            { path: 'img/nose.png', label: '鼻' },
+            { path: 'img/nose_02.png', label: '鼻' },
+            { path: 'img/nose_03.png', label: '鼻' },
+            { path: 'img/nose_04.png', label: '鼻' },
+            { path: 'img/nose_05.png', label: '鼻' }
         ]
     },
     mouth: {
@@ -56,12 +73,12 @@ const PARTS_DATA = {
         label: "口",
         required: true,
         items: [
-            { path: "img/mouth.png", label: "口" },
-            { path: "img/mouth_02.png", label: "口" },
-            { path: "img/mouth_03.png", label: "口" },
-            { path: "img/mouth_04.png", label: "口" },
-            { path: "img/mouth_05.png", label: "口" },
-            { path: "img/mouth_06.png", label: "口" }
+            { path: 'img/mouth.png', label: '口' },
+            { path: 'img/mouth_02.png', label: '口' },
+            { path: 'img/mouth_03.png', label: '口' },
+            { path: 'img/mouth_04.png', label: '口' },
+            { path: 'img/mouth_05.png', label: '口' },
+            { path: 'img/mouth_06.png', label: '口' }
         ]
     },
     eyebrow: {
@@ -69,12 +86,12 @@ const PARTS_DATA = {
         label: "眉毛",
         required: true,
         items: [
-            { path: "img/eyebrow.png", label: "眉毛" },
-            { path: "img/eyebrow_02.png", label: "眉毛" },
-            { path: "img/eyebrow_03.png", label: "眉毛" },
-            { path: "img/eyebrow_04.png", label: "眉毛" },
-            { path: "img/eyebrow_05.png", label: "眉毛" },
-            { path: "img/eyebrow_06.png", label: "眉毛" }
+            { path: 'img/eyebrow.png', label: '眉毛' },
+            { path: 'img/eyebrow_02.png', label: '眉毛' },
+            { path: 'img/eyebrow_03.png', label: '眉毛' },
+            { path: 'img/eyebrow_04.png', label: '眉毛' },
+            { path: 'img/eyebrow_05.png', label: '眉毛' },
+            { path: 'img/eyebrow_06.png', label: '眉毛' }
         ]
     },
     eyes: {
@@ -82,15 +99,17 @@ const PARTS_DATA = {
         label: "目",
         required: true,
         items: [
-            { path: "img/eyes.png", label: "目" },
-            { path: "img/eyes_02.png", label: "目" },
-            { path: "img/eyes_03.png", label: "目" },
-            { path: "img/eyes_04.png", label: "目" },
-            { path: "img/eyes_05.png", label: "目" },
-            { path: "img/eyes_06.png", label: "目" },
-            { path: "img/eyes_07.png", label: "目" },
-            { path: "img/eyes_08.png", label: "目" },
-            { path: "img/eyes_10.png", label: "目" }
+            { path: 'img/eyes.png', label: '目' },
+            { path: 'img/eyes_02.png', label: '目' },
+            { path: 'img/eyes_03.png', label: '目' },
+            { path: 'img/eyes_04.png', label: '目' },
+            { path: 'img/eyes_05.png', label: '目' },
+            { path: 'img/eyes_06.png', label: '目' },
+            { path: 'img/eyes_07.png', label: '目' },
+            { path: 'img/eyes_08.png', label: '目' },
+            { path: 'img/eyes_09.png', label: '目' },
+            { path: 'img/eyes_10.png', label: '目' },
+            { path: 'img/eyes_11.png', label: '目' }
         ]
     },
     cheek: {
@@ -98,8 +117,23 @@ const PARTS_DATA = {
         label: "チーク",
         required: false,
         items: [
-            { path: "img/cheek.png", label: "チーク" },
-            { path: "img/cheek_02.png", label: "そばかす" }
+            { path: 'img/cheek.png', label: 'チーク' },
+            { path: 'img/cheek_02.png', label: 'そばかす' }
+        ]
+    },
+    detailss: {
+        englishLabel: "details",
+        label: "細部",
+        required: false,
+        multiSelect: true,
+        items: [
+            { path: 'img/details.png', label: 'しわ' },
+            { path: 'img/details_02.png', label: 'しわ' },
+            { path: 'img/details_03.png', label: 'しわ' },
+            { path: 'img/details_04.png', label: 'ほくろ' },
+            { path: 'img/details_05.png', label: 'ひげ' },
+            { path: 'img/details_06.png', label: 'ひげ' },
+            { path: 'img/details_07.png', label: 'ひげ' }
         ]
     },
     face: {
@@ -107,10 +141,10 @@ const PARTS_DATA = {
         label: "輪郭",
         required: true,
         items: [
-            { path: "img/face.png", label: "輪郭" },
-            { path: "img/face_02.png", label: "輪郭" },
-            { path: "img/face_03.png", label: "輪郭" },
-            { path: "img/face_04.png", label: "輪郭" }
+            { path: 'img/face.png', label: '輪郭' },
+            { path: 'img/face_02.png', label: '輪郭' },
+            { path: 'img/face_03.png', label: '輪郭' },
+            { path: 'img/face_04.png', label: '輪郭' }
         ]
     },
     accessory: {
@@ -118,10 +152,10 @@ const PARTS_DATA = {
         label: "アクセサリー",
         required: false,
         items: [
-            { path: "img/accessory_01.png", label: "メガネ" },
-            { path: "img/accessory_02.png", label: "メガネ" },
-            { path: "img/accessory_03.png", label: "メガネ" },
-            { path: "img/accessory_04.png", label: "メガネ" }
+            { path: 'img/accessory_01.png', label: 'メガネ' },
+            { path: 'img/accessory_02.png', label: 'メガネ' },
+            { path: 'img/accessory_03.png', label: 'メガネ' },
+            { path: 'img/accessory_04.png', label: 'メガネ' }
         ]
     },
     background: {
@@ -146,18 +180,7 @@ Object.entries(PARTS_DATA).forEach(([key, category]) => {
     }
 });
 
-const layerOrder = [
-    "backHair",
-    "body",
-    "face",
-    "mouth",
-    "nose",
-    "eyes",
-    "eyebrow",
-    "cheek",
-    "frontHair",
-    "accessory"
-];
+const layerOrder = ["backHair", "body", "face", "detailss", "mouth", "nose", "eyes", "eyebrow", "cheek", "frontHair", "accessory"];
 
 const categoryTabs = document.getElementById("categoryTabs");
 const partsGrid = document.getElementById("partsGrid");
@@ -167,12 +190,9 @@ const previewEmpty = document.getElementById("previewEmpty");
 const selectionCount = document.getElementById("selectionCount");
 const patternColorPicker = document.getElementById("patternColorPicker");
 const modal = document.getElementById("warningModal");
-const modalTitle = document.getElementById("modalTitle");
 const missingParts = document.getElementById("missingParts");
 const modalMessage = document.getElementById("modalMessage");
-const modalClose = document.getElementById("modalClose");
 const thumbnailCropCache = new Map();
-let lastFocusedElement = null;
 
 const backgroundColors = [
     "#ffffff",
@@ -203,25 +223,18 @@ function renderTabs() {
     categoryTabs.innerHTML = "";
 
     Object.entries(PARTS_DATA).forEach(([key, category]) => {
-        const isActive = state.activeCategory === key;
         const button = document.createElement("button");
         button.type = "button";
-        button.role = "tab";
-        button.className = `category-tab${isActive ? " active" : ""}`;
-
+        button.className = `category-tab${state.activeCategory === key ? " active" : ""}`;
         const englishLabel = document.createElement("span");
         englishLabel.className = "category-tab-english";
         englishLabel.textContent = category.englishLabel;
-
         const japaneseLabel = document.createElement("span");
         japaneseLabel.className = "category-tab-japanese";
         japaneseLabel.textContent = category.label;
-
         button.append(englishLabel, japaneseLabel);
         button.setAttribute("aria-label", `${category.englishLabel} (${category.label})`);
-        button.setAttribute("aria-selected", isActive ? "true" : "false");
-        button.tabIndex = isActive ? 0 : -1;
-
+        button.setAttribute("aria-selected", state.activeCategory === key ? "true" : "false");
         button.addEventListener("click", () => {
             state.activeCategory = key;
             renderTabs();
@@ -274,8 +287,12 @@ function renderParts() {
     if (category.items.length > 0) {
         category.items.forEach((item, index) => {
             const button = document.createElement("button");
+            const selectedPart = state.selected[state.activeCategory];
+            const isActive = category.multiSelect
+                ? Array.isArray(selectedPart) && selectedPart.includes(item.path)
+                : selectedPart === item.path;
             button.type = "button";
-            button.className = `part-card${state.selected[state.activeCategory] === item.path ? " active" : ""}`;
+            button.className = `part-card${isActive ? " active" : ""}`;
             if (state.activeCategory === "nose") {
                 button.classList.add("nose-card");
                 if (index === 2) {
@@ -303,21 +320,11 @@ function renderParts() {
         });
     }
 
-    if (!category.required && category.items.length > 0) {
+    if ((!category.required || category.allowNone) && category.items.length > 0) {
         const noneButton = document.createElement("button");
         noneButton.className = `part-card none-card${!state.selected[state.activeCategory] ? " active" : ""}`;
+        noneButton.innerHTML = `<span class="none-symbol" aria-hidden="true">×</span><span>${category.noneLabel || "なし"}</span>`;
         noneButton.type = "button";
-        noneButton.setAttribute("aria-label", "なし");
-
-        const symbol = document.createElement("span");
-        symbol.className = "none-symbol";
-        symbol.setAttribute("aria-hidden", "true");
-        symbol.textContent = "×";
-
-        const label = document.createElement("span");
-        label.textContent = "なし";
-
-        noneButton.append(symbol, label);
         noneButton.addEventListener("click", () => clearPart(state.activeCategory));
         partsGrid.appendChild(noneButton);
     }
@@ -329,14 +336,9 @@ async function fitThumbnailToPart(imageElement, src) {
     }
 
     try {
-        const croppedSrc = await thumbnailCropCache.get(src);
-        if (imageElement.isConnected) {
-            imageElement.src = croppedSrc;
-        }
+        imageElement.src = await thumbnailCropCache.get(src);
     } catch {
-        if (imageElement.isConnected) {
-            imageElement.src = src;
-        }
+        imageElement.src = src;
     }
 }
 
@@ -347,9 +349,6 @@ async function cropTransparentImage(src) {
     canvas.height = image.naturalHeight;
 
     const context = canvas.getContext("2d", { willReadFrequently: true });
-    if (!context) {
-        return src;
-    }
     context.drawImage(image, 0, 0);
 
     let pixels;
@@ -385,22 +384,32 @@ async function cropTransparentImage(src) {
     croppedCanvas.width = width;
     croppedCanvas.height = height;
     const croppedContext = croppedCanvas.getContext("2d");
-    if (!croppedContext) {
-        return src;
-    }
     croppedContext.drawImage(canvas, left, top, width, height, 0, 0, width, height);
 
     return croppedCanvas.toDataURL("image/png");
 }
 
 function selectPart(item) {
+    const category = PARTS_DATA[state.activeCategory];
+    if (category.multiSelect) {
+        const selected = state.selected[state.activeCategory] || [];
+        state.selected[state.activeCategory] = selected.includes(item.path)
+            ? selected.filter((path) => path !== item.path)
+            : [...selected, item.path];
+        if (state.selected[state.activeCategory].length === 0) {
+            delete state.selected[state.activeCategory];
+        }
+        renderParts();
+        updatePreview();
+        return;
+    }
     state.selected[state.activeCategory] = item.path;
     renderParts();
     updatePreview();
 }
 
 function clearPart(categoryKey) {
-    if (PARTS_DATA[categoryKey].required) return;
+    if (PARTS_DATA[categoryKey].required && !PARTS_DATA[categoryKey].allowNone) return;
     delete state.selected[categoryKey];
     renderParts();
     updatePreview();
@@ -421,21 +430,22 @@ function updatePreview() {
     let selectedCount = 0;
 
     layerOrder.forEach((key) => {
-        const path = state.selected[key];
-        if (!path) return;
-
-        selectedCount += 1;
-        const image = document.createElement("img");
-        image.src = path;
-        image.alt = "";
-        image.className = "preview-layer";
-        previewBox.appendChild(image);
+        const selected = state.selected[key];
+        const paths = Array.isArray(selected) ? selected : [selected];
+        paths.filter(Boolean).forEach((path) => {
+            selectedCount += 1;
+            const image = document.createElement("img");
+            image.src = path;
+            image.alt = "";
+            image.className = "preview-layer";
+            previewBox.appendChild(image);
+        });
     });
 
     previewEmpty.hidden = selectedCount > 0;
 
     const requiredKeys = Object.entries(PARTS_DATA)
-        .filter(([, category]) => category.required)
+        .filter(([, category]) => category.required && !category.allowNone)
         .map(([key]) => key);
     const completeCount = requiredKeys.filter((key) => state.selected[key]).length;
     selectionCount.textContent = `${completeCount} / ${requiredKeys.length} 選択中`;
@@ -480,18 +490,14 @@ function setPatternColor(color) {
 
 function getMissingRequiredParts() {
     return Object.entries(PARTS_DATA)
-        .filter(([, category]) => category.required)
+        .filter(([, category]) => category.required && !category.allowNone)
         .filter(([key]) => !state.selected[key])
         .map(([, category]) => category.label);
 }
 
-function openModal({ title, message, badges = [] }) {
-    lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    modalTitle.textContent = title;
-    modalMessage.textContent = message;
+function openModal(missing) {
     missingParts.innerHTML = "";
-
-    badges.forEach((label) => {
+    missing.forEach((label) => {
         const badge = document.createElement("span");
         badge.textContent = label;
         missingParts.appendChild(badge);
@@ -499,121 +505,101 @@ function openModal({ title, message, badges = [] }) {
 
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    modalClose.focus();
+    modalMessage.textContent = missing.length
+        ? "必要なパーツを選択してから保存してください。"
+        : "保存の準備ができました。";
+    document.getElementById("modalClose").focus();
 }
 
 function closeModal() {
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
-    if (lastFocusedElement && lastFocusedElement.isConnected) {
-        lastFocusedElement.focus();
-    }
-    lastFocusedElement = null;
 }
 
 async function saveAsPng() {
     const missing = getMissingRequiredParts();
     if (missing.length > 0) {
-        openModal({
-            title: "パーツが足りません",
-            message: "必要なパーツを選択してから保存してください。",
-            badges: missing
-        });
+        openModal(missing);
         return;
     }
 
-    try {
-        const canvas = document.createElement("canvas");
-        const size = 1000;
-        canvas.width = size;
-        canvas.height = size;
-        const context = canvas.getContext("2d");
-        if (!context) {
-            throw new Error("Canvasコンテキストを取得できませんでした。");
-        }
+    const canvas = document.createElement("canvas");
+    const size = 1000;
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext("2d");
 
-        context.fillStyle = state.backgroundColor;
-        context.fillRect(0, 0, size, size);
-        drawBackgroundPattern(context, size);
+    context.fillStyle = state.backgroundColor;
+    context.fillRect(0, 0, size, size);
+    drawBackgroundPattern(context, size);
 
-        for (const key of layerOrder) {
-            const path = state.selected[key];
-            if (!path) continue;
-
+    for (const key of layerOrder) {
+        const selected = state.selected[key];
+        const paths = Array.isArray(selected) ? selected : [selected];
+        for (const path of paths.filter(Boolean)) {
             const image = await loadImage(path);
             context.drawImage(image, 0, 0, size, size);
         }
-
-        const blob = await new Promise((resolve) => {
-            canvas.toBlob(resolve, "image/png");
-        });
-        if (!blob) {
-            throw new Error("PNG画像を作成できませんでした。");
-        }
-
-        const filename = "nina_icon.png";
-        if (
-            typeof File === "function" &&
-            typeof navigator.share === "function" &&
-            typeof navigator.canShare === "function"
-        ) {
-            const file = new File([blob], filename, { type: "image/png" });
-            if (navigator.canShare({ files: [file] })) {
-                try {
-                    await navigator.share({ files: [file], title: file.name });
-                } catch (error) {
-                    if (error instanceof DOMException && error.name === "AbortError") {
-                        return;
-                    }
-                    throw error;
-                }
-                return;
-            }
-        }
-
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.download = filename;
-        link.href = url;
-        link.hidden = true;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch (error) {
-        console.error(error);
-        openModal({
-            title: "保存できませんでした",
-            message: "画像の読み込みまたはPNG作成中にエラーが発生しました。時間をおいて再度お試しください。"
-        });
     }
+
+    const blob = await new Promise((resolve) => {
+        canvas.toBlob(resolve, "image/png");
+    });
+    if (!blob) {
+        throw new Error("PNG画像を作成できませんでした。");
+    }
+
+    const filename = "nina_icon.png";
+    if (
+        typeof File === "function" &&
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function"
+    ) {
+        const file = new File([blob], filename, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file], title: file.name });
+            } catch (error) {
+                if (error instanceof DOMException && error.name === "AbortError") {
+                    return;
+                }
+                throw error;
+            }
+            return;
+        }
+    }
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = url;
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function drawBackgroundPattern(context, size) {
     if (state.backgroundPattern === "plain") return;
 
+    const scale = size / Math.max(previewBox.clientWidth, 1);
     const tileBaseSize = state.backgroundPattern === "hearts" || state.backgroundPattern === "stars"
         ? 72
         : state.backgroundPattern === "large-dots"
             ? 48
             : 24;
-    const previewSize = Math.max(previewBox.clientWidth, 1);
-    const scale = size / previewSize;
     const tileSize = Math.max(1, Math.round(tileBaseSize * scale));
     const tile = createBackgroundPatternTile(state.backgroundPattern, tileSize, scale);
     const pattern = context.createPattern(tile, "repeat");
     if (!pattern) {
         throw new Error("背景柄をPNGに描画できませんでした。");
     }
-
     if (["dots", "large-dots", "hearts", "stars"].includes(state.backgroundPattern)) {
         const tileCount = Math.max(1, Math.round(size / tileSize));
         const tileScale = size / (tileCount * tileSize);
-        if (typeof DOMMatrix === "function" && typeof pattern.setTransform === "function") {
-            pattern.setTransform(new DOMMatrix([tileScale, 0, 0, tileScale, 0, 0]));
-        }
+        pattern.setTransform(new DOMMatrix([tileScale, 0, 0, tileScale, 0, 0]));
     }
-
     context.fillStyle = pattern;
     context.fillRect(0, 0, size, size);
 }
@@ -623,9 +609,6 @@ function createBackgroundPatternTile(patternId, tileSize, scale) {
     tile.width = tileSize;
     tile.height = tileSize;
     const tileContext = tile.getContext("2d");
-    if (!tileContext) {
-        throw new Error("パターン用Canvasを取得できませんでした。");
-    }
     tileContext.fillStyle = state.patternColor;
 
     if (patternId === "dots") {
@@ -714,9 +697,6 @@ function createFourMotifTile(patternId) {
 
     const motif = createBackgroundPatternTile(patternId, 72, 1);
     const context = tile.getContext("2d");
-    if (!context) {
-        throw new Error("見本パターン用Canvasを取得できませんでした。");
-    }
     for (let row = 0; row < 2; row += 1) {
         for (let column = 0; column < 2; column += 1) {
             context.drawImage(motif, column * 72, row * 72);
@@ -730,7 +710,7 @@ function loadImage(src) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error(`画像を読み込めませんでした: ${src}`));
+        image.onerror = reject;
         image.src = src;
     });
 }
@@ -743,7 +723,19 @@ function randomGenerate() {
             return;
         }
 
-        if (!category.required && Math.random() < 0.25) {
+        if (category.multiSelect) {
+            const selectedItems = category.items
+                .filter(() => Math.random() < 0.3)
+                .map((item) => item.path);
+            if (selectedItems.length > 0) {
+                state.selected[key] = selectedItems;
+            } else {
+                delete state.selected[key];
+            }
+            return;
+        }
+
+        if ((!category.required || category.allowNone) && Math.random() < 0.25) {
             delete state.selected[key];
             return;
         }
@@ -753,8 +745,6 @@ function randomGenerate() {
     });
 
     const randomBackground = backgroundColors[Math.floor(Math.random() * backgroundColors.length)];
-    const randomPattern = backgroundPatterns[Math.floor(Math.random() * backgroundPatterns.length)];
-    state.backgroundPattern = randomPattern.id;
     setBackgroundColor(randomBackground);
     renderTabs();
     renderParts();
@@ -763,7 +753,7 @@ function randomGenerate() {
 
 document.getElementById("randomButton").addEventListener("click", randomGenerate);
 document.getElementById("saveButton").addEventListener("click", saveAsPng);
-modalClose.addEventListener("click", closeModal);
+document.getElementById("modalClose").addEventListener("click", closeModal);
 document.querySelector("[data-close-modal]").addEventListener("click", closeModal);
 document.getElementById("backgroundPicker").addEventListener("input", (event) => {
     setBackgroundColor(event.target.value);

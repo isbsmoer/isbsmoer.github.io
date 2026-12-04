@@ -56,6 +56,7 @@
     --background-berry: #E45A9B;
     --background-sky: #65C7E8;
     --background-lemon: #FFE27A;
+    --background-aurora: #B8D7E8;
     --challenge-gold: #F7BF4F;
     --challenge-green: #78CFA6;
     --modal-backdrop: var(--shadow-strong);
@@ -80,6 +81,79 @@ body {
 button,
 input {
     font-family: inherit;
+}
+
+.app-shell[hidden],
+.gender-screen[hidden] {
+    display: none;
+}
+
+.gender-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 15% 18%, var(--pop-pink-soft), var(--transparent) 24%),
+        radial-gradient(circle at 86% 82%, var(--secondary-soft), var(--transparent) 26%),
+        var(--bg-color);
+}
+
+.gender-card {
+    width: min(620px, 100%);
+    border: 2px solid var(--pop-pink-soft);
+    border-radius: 30px;
+    padding: 38px;
+    text-align: center;
+    background: var(--surface-color);
+    box-shadow: 0 18px 42px var(--shadow-color);
+}
+
+.gender-card h1 {
+    margin: 8px 0;
+    font-size: clamp(22px, 4vw, 32px);
+}
+
+.gender-card > p:not(.section-kicker) {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.gender-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.gender-option {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    border: 2px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 16px;
+    cursor: pointer;
+    color: var(--text-color);
+    background: var(--surface-soft);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.gender-option:hover,
+.gender-option:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 22px var(--shadow-color);
+}
+
+.gender-option img {
+    width: min(150px, 100%);
+    height: 210px;
+    object-fit: contain;
 }
 
 .app-shell {
@@ -143,6 +217,59 @@ input {
     color: var(--text-muted);
     font-size: 13px;
     line-height: 1.9;
+}
+
+.level-box {
+    margin-top: 20px;
+    border: 1px solid var(--pop-pink-soft);
+    border-radius: 16px;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--card-cream), var(--pop-purple-soft));
+}
+
+.level-box.level-up {
+    animation: level-up-pop 620ms ease;
+}
+
+.level-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.level-heading span,
+.level-box p {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.level-meter {
+    height: 9px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--pop-pink-soft);
+}
+
+.level-meter span {
+    width: 0;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--pop-pink), var(--pop-purple));
+    transition: width 350ms ease;
+}
+
+.level-box p {
+    min-height: 14px;
+    margin: 6px 0 0;
+}
+
+@keyframes level-up-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.05); box-shadow: 0 0 0 5px var(--card-glow); }
+    100% { transform: scale(1); }
 }
 
 .sidebar-actions {
@@ -610,26 +737,67 @@ input {
 
 .part-card {
     position: relative;
-    min-height: 112px;
-    border: 1px solid var(--border-soft);
+    min-height: 142px;
+    border: 3px solid transparent;
     border-radius: 16px;
     cursor: pointer;
     overflow: hidden;
     color: var(--text-color);
-    background: var(--surface-soft);
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    background:
+        linear-gradient(var(--surface-soft), var(--surface-soft)) padding-box,
+        linear-gradient(135deg, var(--pop-pink), var(--pop-yellow), var(--pop-purple)) border-box;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.part-card::after {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--pop-pink-soft);
+    border-radius: 11px;
+    content: '';
+    pointer-events: none;
 }
 
 .part-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--secondary-color);
-    box-shadow: 0 9px 18px var(--shadow-color);
+    transform: translateY(-4px) rotate(1.5deg);
+    box-shadow: 0 9px 18px var(--card-glow);
 }
 
 .part-card.active {
-    border: 2px solid var(--primary-color);
-    background: var(--surface-hover);
-    box-shadow: 0 8px 18px var(--shadow-color);
+    background:
+        linear-gradient(var(--surface-hover), var(--surface-hover)) padding-box,
+        linear-gradient(135deg, var(--primary-color), var(--pop-yellow), var(--pop-purple)) border-box;
+    box-shadow: 0 8px 18px var(--card-glow);
+}
+
+.part-card-header {
+    min-height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    padding: 4px 7px;
+    color: var(--primary-deep);
+    background: linear-gradient(90deg, var(--pop-pink-soft), var(--pop-purple-soft));
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.part-rarity {
+    color: var(--pop-purple);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.part-taste {
+    overflow: hidden;
+    border-radius: 999px;
+    padding: 2px 5px;
+    color: var(--text-muted);
+    background: var(--surface-color);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .part-select-button {
@@ -651,7 +819,7 @@ input {
 }
 
 .part-art {
-    height: 78px;
+    height: 68px;
     display: grid;
     place-items: center;
     color: var(--text-muted);
@@ -672,7 +840,7 @@ input {
 }
 
 .part-name {
-    min-height: 34px;
+    min-height: 32px;
     display: grid;
     place-items: center;
     padding: 5px;
@@ -711,6 +879,7 @@ input {
 }
 
 .save-panel,
+.serial-form,
 .appearance-controls,
 .export-panel,
 .saved-panel {
@@ -718,6 +887,7 @@ input {
 }
 
 .save-panel h2,
+.serial-form label,
 .export-panel h3,
 .saved-panel h3 {
     margin: 0 0 8px;
@@ -748,8 +918,20 @@ input {
     resize: vertical;
 }
 
+.save-status {
+    min-height: 14px;
+    margin: 6px 0 0;
+    color: var(--secondary-deep);
+    font-size: 10px;
+}
+
+.save-status.error {
+    color: var(--danger-color);
+}
+
 .save-row input,
-.export-row select {
+.export-row select,
+.serial-row input {
     min-width: 0;
     height: 40px;
     border: 1px solid var(--border-soft);
@@ -766,6 +948,49 @@ input {
     cursor: pointer;
     color: var(--white);
     background: var(--secondary-deep);
+}
+
+.serial-form {
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 11px;
+    background: var(--surface-soft);
+}
+
+.serial-form label {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.serial-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+}
+
+.serial-row input {
+    width: 100%;
+    min-width: 0;
+}
+
+.serial-row button {
+    border: 0;
+    border-radius: 10px;
+    padding: 0 10px;
+    cursor: pointer;
+    color: var(--white);
+    background: var(--secondary-deep);
+}
+
+#serialStatus {
+    min-height: 14px;
+    margin: 6px 0 0;
+    color: var(--secondary-deep);
+    font-size: 10px;
+}
+
+#serialStatus.error {
+    color: var(--danger-color);
 }
 
 .random-button {
@@ -845,6 +1070,13 @@ input {
 .background-berry { background: var(--background-berry); }
 .background-sky { background: var(--background-sky); }
 .background-lemon { background: var(--background-lemon); }
+.background-aurora { background: var(--background-aurora); }
+
+.color-swatch:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+    opacity: 0.55;
+}
 
 .preview-frame.pattern-dots {
     background-color: var(--background-peach);
@@ -895,6 +1127,46 @@ input {
     gap: 8px;
 }
 
+.collection-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.collection-heading h3 {
+    margin: 0;
+    font-size: 13px;
+}
+
+#collectionCount {
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.collection-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin: 8px 0;
+}
+
+.collection-filter {
+    min-height: 30px;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    font-size: 10px;
+}
+
+.collection-filter.active {
+    border-color: var(--primary-color);
+    color: var(--white);
+    background: var(--primary-color);
+}
+
 .saved-card {
     display: grid;
     grid-template-columns: 1fr auto auto;
@@ -936,6 +1208,32 @@ input {
     display: grid;
     gap: 4px;
     min-width: 0;
+}
+
+.saved-card-result {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 9px;
+}
+
+.rank-badge {
+    border-radius: 999px;
+    padding: 2px 6px;
+    color: var(--white);
+    background: var(--pop-purple);
+    font-weight: 700;
+}
+
+.rank-badge.rank-A { background: var(--secondary-deep); }
+.rank-badge.rank-B { background: var(--text-muted); }
+
+.saved-challenge {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .saved-card-meta {
@@ -1026,6 +1324,13 @@ input {
     font-size: 15px;
 }
 
+.challenge-progress {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
 .challenge-stamp {
     min-width: 52px;
     min-height: 52px;
@@ -1035,8 +1340,50 @@ input {
     border-radius: 50%;
     color: var(--pop-pink);
     background: var(--card-cream);
-    font-size: 22px;
+    font-size: 13px;
+    font-weight: 700;
     transform: rotate(-8deg);
+}
+
+.creator-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.creator-links a {
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 6px 9px;
+    color: var(--primary-deep);
+    background: var(--surface-soft);
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.creator-links a:hover {
+    border-color: var(--primary-color);
+    background: var(--surface-hover);
+}
+
+.ad-slot {
+    min-height: 90px;
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    margin-top: 14px;
+    border: 1px dashed var(--border-color);
+    border-radius: 14px;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    text-align: center;
+    font-size: 11px;
+}
+
+.ad-slot small {
+    font-size: 9px;
 }
 
 .challenge-stamp.achieved {
@@ -1134,6 +1481,23 @@ input {
 }
 
 @media (max-width: 768px) {
+    .gender-card {
+        padding: 28px 18px;
+    }
+
+    .gender-options {
+        gap: 10px;
+    }
+
+    .gender-option {
+        padding: 12px 8px;
+        font-size: 15px;
+    }
+
+    .gender-option img {
+        height: 170px;
+    }
+
     .app-shell {
         display: block;
     }
