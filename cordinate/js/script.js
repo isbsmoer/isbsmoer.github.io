@@ -1,43 +1,59 @@
 const WARDROBE_DATA = {
     tops: [
-        { id: 'top_01', name: '白ブラウス', image: '', seasons: ['spring', 'summer', 'autumn'] },
-        { id: 'top_02', name: 'サクラニット', image: '', seasons: ['autumn', 'winter'] },
-        { id: 'top_03', name: 'ミントシャツ', image: '', seasons: ['spring', 'summer'] }
+        { id: 'top_01', name: 'シャツ', image: 'img/tops01.png', seasons: ['spring', 'autumn', 'winter'], variants: [] },
+        { id: 'top_02', name: 'ブラウス', image: 'img/tops02.png', seasons: ['spring', 'autumn', 'winter'], variants: [] },
+        { id: 'top_03', name: 'カーディガン', image: 'img/tops03.png', seasons: ['spring', 'autumn', 'winter'], variants: [] },
+        { id: 'top_04', name: 'カーディガン', image: 'img/tops04.png', seasons: ['spring', 'summer'], variants: [] },
+        { id: 'top_05', name: 'ラグランTシャツ', image: 'img/tops05.png', seasons: ['spring', 'summer', 'autumn', 'winter'], variants: [] },
+        { id: 'top_06', name: 'Tシャツ', image: 'img/tops06.png', seasons: ['spring', 'summer'], variants: [] }
     ],
     outers: [
-        { id: 'outer_01', name: 'ベージュジャケット', image: '', seasons: ['spring', 'autumn'] },
-        { id: 'outer_02', name: 'セーラーカーデ', image: '', seasons: ['spring', 'summer', 'autumn'] }
+        { id: 'outer_01', name: 'ニットカーディガン', image: 'img/outer01.png', seasons: ['autumn', 'winter'] },
+         { id: 'outer_02', name: '丸襟コート', image: 'img/outer02.png', seasons: ['autumn', 'winter'] },
     ],
     inners: [
-        { id: 'inner_01', name: 'ホワイト', image: '', seasons: ['spring', 'summer', 'autumn', 'winter'] },
-        { id: 'inner_02', name: 'ストライプ', image: '', seasons: ['spring', 'summer', 'autumn'] }
+        { id: 'inner_01', name: 'キャミソール', image: '../img/inner01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'inner_02', name: 'ハイネックTシャツ', image: '../img/inner02.png', seasons: [ 'autumn','winter'] }
     ],
     pants: [
-        { id: 'pants_01', name: 'デニム', image: '', seasons: ['spring', 'summer', 'autumn'] },
-        { id: 'pants_02', name: 'ベージュパンツ', image: '', seasons: ['spring', 'autumn', 'winter'] }
+        { id: 'pants_01', name: 'ワイドパンツ', image: 'img/pant01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        {
+            id: 'pants_02',
+            name: 'デニムショートパンツ',
+            image: 'img/pant02.png',
+            seasons: ['spring', 'summer'],
+            variants: [
+                { id: 'pants_02_navy', name: 'ネイビー', image: 'img/pant02.png', color: '#252d42' },
+                { id: 'pants_02_lightblue', name: 'ライトブルー', image: 'img/pant03.png', color: '#9ed5e4' }
+            ]
+        }
     ],
     skirts: [
-        { id: 'skirt_01', name: 'プリーツスカート', image: '', seasons: ['spring', 'summer', 'autumn'] },
-        { id: 'skirt_02', name: 'フレアスカート', image: '', seasons: ['spring', 'summer'] }
+        { id: 'skirt_01', name: 'ロングタイトスカート', image: 'img/skirt01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'skirt_02', name: 'ミニバルーンスカート', image: 'img/skirt02.png', seasons: ['spring', 'summer', 'autumn'] },
+        { id: 'skirt_03', name: 'ミニタイトスカート', image: 'img/skirt03.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'skirt_04', name: 'ミニプリーツスカート', image: 'img/skirt04.png', seasons: ['spring', 'summer', 'autumn'] },
+
     ],
     dresses: [
-        { id: 'dress_01', name: '花柄ワンピース', image: '', seasons: ['spring', 'summer'] },
-        { id: 'dress_02', name: 'サロペット', image: '', seasons: ['spring', 'summer', 'autumn'] }
+        { id: 'dress_01', name: '丸襟ワンピース', image: 'img/dress01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'dress_02', name: 'ロングワンピース', image: 'img/dress02.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'dress_03', name: 'ミニドレス', image: 'img/dress03.png', seasons: ['spring', 'summer', 'autumn', 'winter'] }
     ],
     socks: [
-        { id: 'socks_01', name: '白ソックス', image: '', seasons: ['spring', 'summer', 'autumn'] },
+        { id: 'socks_01', name: '黒ソックス', image: '../img/socks01.png', seasons: ['spring', 'summer', 'autumn','winter'] },
         { id: 'socks_02', name: 'リボンソックス', image: '', seasons: ['spring', 'summer', 'autumn', 'winter'] }
     ],
     shoes: [
-        { id: 'shoes_01', name: 'ブラウンシューズ', image: '', seasons: ['autumn', 'winter'] },
-        { id: 'shoes_02', name: 'ピンクパンプス', image: '', seasons: ['spring', 'summer'] }
+        { id: 'shoes_01', name: 'ミドルブーツ', image: 'img/shoes01.png', seasons:['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'shoes_02', name: 'パンプス', image: 'img/shoes02.png', seasons:['spring', 'summer', 'autumn', 'winter'] }
     ],
     accessories: [
         { id: 'accessory_01', name: 'リボン', image: '', seasons: ['spring', 'summer', 'autumn'] },
         { id: 'accessory_02', name: 'ヘアクリップ', image: '', seasons: ['spring', 'summer', 'autumn', 'winter'] }
     ],
     bags: [
-        { id: 'bag_01', name: 'ベージュバッグ', image: '', seasons: ['spring', 'summer', 'autumn'] },
+        { id: 'bag_01', name: 'ベージュバッグ', image: '../img/bag01.png', seasons: ['spring', 'summer', 'autumn'] },
         { id: 'bag_02', name: 'ピンクバッグ', image: '', seasons: ['spring', 'summer'] },
         { id: 'bag_03', name: '冬のバッグ', image: '', seasons: ['autumn', 'winter'] }
     ],
@@ -62,8 +78,15 @@ const CATEGORIES = [
     { key: 'hats', label: '帽子' }
 ];
 
-let layerOrder = ['socks', 'shoes', 'pants', 'skirts', 'dresses', 'inners', 'tops', 'outers', 'accessories', 'bags', 'hats'];
-const ALLOW_NONE = new Set(['outers', 'pants', 'skirts', 'dresses', 'socks', 'shoes', 'accessories', 'bags', 'hats']);
+const EXCLUSIVE_CATEGORIES = {
+    tops: ['dresses'],
+    dresses: ['tops', 'skirts'],
+    pants: ['skirts'],
+    skirts: ['pants', 'dresses']
+};
+
+let layerOrder = ['socks', 'shoes', 'pants', 'skirts', 'inners', 'dresses', 'tops', 'outers', 'accessories', 'bags', 'hats'];
+const ALLOW_NONE = new Set(['tops', 'outers', 'pants', 'skirts', 'dresses', 'socks', 'shoes', 'accessories', 'bags', 'hats']);
 const SEASONS = [
     { key: 'all', label: 'すべて' },
     { key: 'spring', label: '春' },
@@ -180,51 +203,173 @@ function renderParts() {
     });
 }
 
+const partThumbnailCache = new Map();
+
+function getPartThumbnail(imagePath) {
+    if (partThumbnailCache.has(imagePath)) {
+        return partThumbnailCache.get(imagePath);
+    }
+
+    const thumbnailPromise = new Promise((resolve) => {
+        const sourceImage = new Image();
+        sourceImage.onload = () => {
+            try {
+                const sourceCanvas = document.createElement('canvas');
+                sourceCanvas.width = sourceImage.naturalWidth;
+                sourceCanvas.height = sourceImage.naturalHeight;
+                const sourceContext = sourceCanvas.getContext('2d', { willReadFrequently: true });
+                sourceContext.drawImage(sourceImage, 0, 0);
+
+                const pixels = sourceContext.getImageData(0, 0, sourceCanvas.width, sourceCanvas.height).data;
+                let minX = sourceCanvas.width;
+                let minY = sourceCanvas.height;
+                let maxX = -1;
+                let maxY = -1;
+
+                for (let y = 0; y < sourceCanvas.height; y += 1) {
+                    for (let x = 0; x < sourceCanvas.width; x += 1) {
+                        if (pixels[(y * sourceCanvas.width + x) * 4 + 3] <= 8) continue;
+                        minX = Math.min(minX, x);
+                        minY = Math.min(minY, y);
+                        maxX = Math.max(maxX, x);
+                        maxY = Math.max(maxY, y);
+                    }
+                }
+
+                if (maxX < minX || maxY < minY) {
+                    resolve(imagePath);
+                    return;
+                }
+
+                const thumbnailCanvas = document.createElement('canvas');
+                thumbnailCanvas.width = 240;
+                thumbnailCanvas.height = 150;
+                const thumbnailContext = thumbnailCanvas.getContext('2d');
+                const cropWidth = maxX - minX + 1;
+                const cropHeight = maxY - minY + 1;
+                const scale = Math.min(224 / cropWidth, 134 / cropHeight);
+                const drawWidth = cropWidth * scale;
+                const drawHeight = cropHeight * scale;
+
+                thumbnailContext.drawImage(
+                    sourceImage,
+                    minX,
+                    minY,
+                    cropWidth,
+                    cropHeight,
+                    (thumbnailCanvas.width - drawWidth) / 2,
+                    (thumbnailCanvas.height - drawHeight) / 2,
+                    drawWidth,
+                    drawHeight
+                );
+                resolve(thumbnailCanvas.toDataURL('image/png'));
+            } catch {
+                resolve(imagePath);
+            }
+        };
+        sourceImage.onerror = () => resolve(imagePath);
+        sourceImage.src = imagePath;
+    });
+
+    partThumbnailCache.set(imagePath, thumbnailPromise);
+    return thumbnailPromise;
+}
+
+function getPartVariant(part, variantId) {
+    return part.variants?.find((variant) => variant.id === variantId) ?? part.variants?.[0];
+}
+
+function getPartImage(part, variantId) {
+    return getPartVariant(part, variantId)?.image || part.image;
+}
+
 function createPartCard(part, noneLabel) {
     const isNone = !part;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'part-card';
-    button.setAttribute('aria-label', isNone ? noneLabel : part.name);
+    if (isNone) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'part-card none-card';
+        button.setAttribute('aria-label', noneLabel);
+        if (selectedItems[activeCategory] === undefined) button.classList.add('active');
+
+        const art = document.createElement('div');
+        art.className = 'part-art no-image';
+        art.textContent = '×';
+        const name = document.createElement('span');
+        name.className = 'part-name';
+        name.textContent = noneLabel;
+        button.append(art, name);
+        button.addEventListener('click', () => selectPart(null));
+        return button;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'part-card';
+    const selectedEntry = selectedItems[activeCategory];
+    const isSelected = selectedEntry?.part.id === part.id;
+    if (isSelected) card.classList.add('active');
+
+    const variants = part.variants ?? [];
+    const selectedVariantId = isSelected
+        ? selectedEntry.variantId
+        : variants[0]?.id;
+    const selectedVariant = getPartVariant(part, selectedVariantId);
+    const selectButton = document.createElement('button');
+    selectButton.type = 'button';
+    selectButton.className = 'part-select-button';
+    selectButton.setAttribute('aria-label', part.name);
+    selectButton.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
 
     const art = document.createElement('div');
     art.className = 'part-art';
 
-    if (isNone) {
-        art.classList.add('no-image');
-        art.textContent = '×';
-        if (selectedItems[activeCategory] === undefined) {
-            button.classList.add('active');
-        }
+    const imagePath = getPartImage(part, selectedVariantId);
+    if (imagePath) {
+        const image = document.createElement('img');
+        image.alt = '';
+        art.appendChild(image);
+        getPartThumbnail(imagePath).then((thumbnail) => {
+            image.src = thumbnail;
+        });
     } else {
-        if (selectedItems[activeCategory]?.part.id === part.id) {
-            button.classList.add('active');
-        }
-
-        if (part.image) {
-            const image = document.createElement('img');
-            image.src = part.image;
-            image.alt = '';
-            art.appendChild(image);
-        } else {
-            art.classList.add('no-image');
-            art.textContent = '＋';
-        }
+        art.classList.add('no-image');
+        art.textContent = '＋';
     }
 
     const name = document.createElement('span');
     name.className = 'part-name';
-    name.textContent = isNone ? noneLabel : part.name;
+    name.textContent = part.name;
 
-    button.appendChild(art);
-    button.appendChild(name);
-    button.addEventListener('click', () => selectPart(part));
-    return button;
+    selectButton.append(art, name);
+    selectButton.addEventListener('click', () => selectPart(part, selectedVariant));
+    card.appendChild(selectButton);
+
+    if (variants.length > 0) {
+        const variantOptions = document.createElement('div');
+        variantOptions.className = 'part-variants';
+        variantOptions.setAttribute('role', 'group');
+        variantOptions.setAttribute('aria-label', `${part.name}の色`);
+
+        variants.forEach((variant) => {
+            const option = document.createElement('button');
+            option.type = 'button';
+            option.className = 'part-variant';
+            option.title = variant.name;
+            option.setAttribute('aria-label', `${part.name} ${variant.name}`);
+            option.setAttribute('aria-pressed', selectedVariantId === variant.id ? 'true' : 'false');
+            if (variant.color) option.style.setProperty('--variant-color', variant.color);
+            option.addEventListener('click', () => selectPart(part, variant));
+            variantOptions.appendChild(option);
+        });
+        card.appendChild(variantOptions);
+    }
+
+    return card;
 }
 
-function selectPart(part) {
+function selectPart(part, variant) {
     if (part) {
-        selectedItems[activeCategory] = { part, visible: true };
+        setSelectedPart(activeCategory, part, true, variant?.id);
     } else {
         delete selectedItems[activeCategory];
     }
@@ -233,16 +378,24 @@ function selectPart(part) {
     renderPreview();
 }
 
+function setSelectedPart(categoryKey, part, visible = true, variantId) {
+    const exclusiveCategories = EXCLUSIVE_CATEGORIES[categoryKey] ?? [];
+    exclusiveCategories.forEach((exclusiveCategory) => delete selectedItems[exclusiveCategory]);
+    const selectedVariant = part.variants?.find((variant) => variant.id === variantId) ?? part.variants?.[0];
+    selectedItems[categoryKey] = { part, visible, variantId: selectedVariant?.id };
+}
+
 function renderPreview() {
     clothingLayers.replaceChildren();
 
     layerOrder.forEach((categoryKey) => {
         const entry = selectedItems[categoryKey];
-        if (!entry?.part?.image || !entry.visible) return;
+        const imagePath = entry?.part ? getPartImage(entry.part, entry.variantId) : '';
+        if (!imagePath || !entry.visible) return;
 
         const image = document.createElement('img');
         image.className = 'clothing-layer visible';
-        image.src = entry.part.image;
+        image.src = imagePath;
         image.alt = '';
         image.dataset.category = categoryKey;
         clothingLayers.appendChild(image);
@@ -275,7 +428,8 @@ function renderSelectedList() {
         if (!entry.visible) chip.classList.add('hidden-item');
 
         const label = document.createElement('span');
-        label.textContent = `${getCategoryLabel(category.key)}：${part.name}`;
+        const variant = getPartVariant(part, entry.variantId);
+        label.textContent = `${getCategoryLabel(category.key)}：${part.name}${variant ? `（${variant.name}）` : ''}`;
 
         const actions = document.createElement('div');
         actions.className = 'chip-actions';
@@ -521,7 +675,7 @@ function randomCoordinate() {
             const parts = WARDROBE_DATA[category.key] ?? [];
             if (parts.length > 0) {
                 const part = parts[Math.floor(Math.random() * parts.length)];
-                selectedItems[category.key] = { part, visible: true };
+                setSelectedPart(category.key, part);
             }
         } else {
             const parts = (WARDROBE_DATA[category.key] ?? []).filter((part) =>
@@ -529,7 +683,7 @@ function randomCoordinate() {
             );
             if (parts.length > 0) {
                 const part = parts[Math.floor(Math.random() * parts.length)];
-                selectedItems[category.key] = { part, visible: true };
+                setSelectedPart(category.key, part);
             }
         }
     });
@@ -588,7 +742,7 @@ function saveCoordinate() {
         items: Object.fromEntries(
             Object.entries(selectedItems).map(([categoryKey, entry]) => [
                 categoryKey,
-                { partId: entry.part.id, visible: entry.visible }
+                { partId: entry.part.id, variantId: entry.variantId, visible: entry.visible }
             ])
         )
     };
@@ -607,12 +761,20 @@ function findPart(categoryKey, partId) {
 function loadCoordinate(saved) {
     selectedItems = {};
     Object.entries(saved.items || {}).forEach(([categoryKey, entry]) => {
-        const part = findPart(categoryKey, entry.partId);
-        if (part) selectedItems[categoryKey] = { part, visible: entry.visible !== false };
+        const isLegacyShortsVariant = categoryKey === 'pants' && entry.partId === 'pants_03';
+        const part = findPart(categoryKey, isLegacyShortsVariant ? 'pants_02' : entry.partId);
+        const variantId = isLegacyShortsVariant ? 'pants_02_lightblue' : entry.variantId;
+        if (part) setSelectedPart(categoryKey, part, entry.visible !== false, variantId);
     });
     layerOrder = Array.isArray(saved.layerOrder)
         ? [...saved.layerOrder, ...layerOrder.filter((key) => !saved.layerOrder.includes(key))]
         : [...layerOrder];
+    const innersIndex = layerOrder.indexOf('inners');
+    const dressesIndex = layerOrder.indexOf('dresses');
+    if (innersIndex > dressesIndex) {
+        layerOrder.splice(innersIndex, 1);
+        layerOrder.splice(dressesIndex, 0, 'inners');
+    }
     backgroundColor = saved.backgroundColor || 'peach';
     backgroundPattern = saved.backgroundPattern || 'none';
     previewFrame.className = 'preview-frame';
@@ -724,9 +886,10 @@ async function downloadPng() {
 
     for (const categoryKey of layerOrder) {
         const entry = selectedItems[categoryKey];
-        if (!entry?.visible || !entry.part?.image) continue;
+        const imagePath = entry?.part ? getPartImage(entry.part, entry.variantId) : '';
+        if (!entry?.visible || !imagePath) continue;
 
-        const image = await loadImage(entry.part.image);
+        const image = await loadImage(imagePath);
         if (image) {
             context.drawImage(image, padding, padding, drawWidth, drawHeight);
         }
@@ -767,8 +930,9 @@ async function createStoryBlob() {
 
     for (const categoryKey of layerOrder) {
         const entry = selectedItems[categoryKey];
-        if (!entry?.visible || !entry.part?.image) continue;
-        const image = await loadImage(entry.part.image);
+        const imagePath = entry?.part ? getPartImage(entry.part, entry.variantId) : '';
+        if (!entry?.visible || !imagePath) continue;
+        const image = await loadImage(imagePath);
         if (image) {
             context.drawImage(image, frameInset + 70, frameInset + 250, width - (frameInset + 70) * 2, height - frameInset * 2 - 560);
         }
