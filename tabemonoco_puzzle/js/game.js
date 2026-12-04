@@ -1,10 +1,13 @@
 /* tabemonoco パズル（ぷよぷよ風：8列×12段・4個消去＆連鎖） */
 
+// ぷよぷよ風の段階的な落下速度（ミリ秒）
+// レベル1をゆっくり始め、レベルが上がるほど短い間隔で落下する
+const DROP_SPEED_MS_BY_LEVEL = [900, 800, 700, 600, 500, 420, 340, 270, 210, 160, 120];
+
 // === 調整しやすい主要定数 ===
 const COLS = 8;
 const ROWS = 12;
-const INITIAL_DROP_MS = 750;
-const MIN_DROP_MS = 160;
+const MIN_DROP_MS = DROP_SPEED_MS_BY_LEVEL[DROP_SPEED_MS_BY_LEVEL.length - 1];
 const CHAIN_STEP_MS = 320; // 消去→落下のテンポ
 
 // === キャラクター定義（画像や名前を追加・変更しやすい） ===
@@ -547,7 +550,8 @@ function drawNext() {
 }
 
 function dropInterval() {
-    return Math.max(MIN_DROP_MS, INITIAL_DROP_MS - (level - 1) * 55);
+    const index = Math.min(level - 1, DROP_SPEED_MS_BY_LEVEL.length - 1);
+    return DROP_SPEED_MS_BY_LEVEL[index];
 }
 
 function gameLoop(time = 0) {

@@ -1403,7 +1403,7 @@ async function shareToStory() {
 
 function setCharacterGender(gender) {
     characterGender = gender;
-    characterImage.src = gender === 'boy' ? 'img/boy.svg' : 'img/girl.png';
+    characterImage.src = gender === 'boy' ? 'img/boy.png' : 'img/girl.png';
     characterImage.alt = gender === 'boy' ? '男の子のイラスト' : '女の子のイラスト';
 }
 
