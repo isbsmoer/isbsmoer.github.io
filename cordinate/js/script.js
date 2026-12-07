@@ -10,6 +10,7 @@ const WARDROBE_DATA = {
     outers: [
         { id: 'outer_01', name: 'ニットカーディガン', image: 'img/outer01.png', seasons: ['autumn', 'winter'] },
          { id: 'outer_02', name: '丸襟コート', image: 'img/outer02.png', seasons: ['autumn', 'winter'] },
+         { id: 'outer_03', name: 'ジャケット', image: 'img/outer03.png', seasons: ['spring','autumn', 'winter'] },
     ],
     inners: [
         { id: 'inner_01', name: 'キャミソール', image: '../img/inner01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
@@ -26,7 +27,8 @@ const WARDROBE_DATA = {
                 { id: 'pants_02_navy', name: 'ネイビー', image: 'img/pant02.png', color: '#252d42' },
                 { id: 'pants_02_lightblue', name: 'ライトブルー', image: 'img/pant03.png', color: '#9ed5e4' }
             ]
-        }
+        },
+         { id: 'pants_04', name: 'デニムパンツ', image: 'img/pant04.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
     ],
     skirts: [
         { id: 'skirt_01', name: 'ロングタイトスカート', image: 'img/skirt01.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
@@ -42,15 +44,19 @@ const WARDROBE_DATA = {
     ],
     socks: [
         { id: 'socks_01', name: '黒ソックス', image: '../img/socks01.png', seasons: ['spring', 'summer', 'autumn','winter'] },
-        { id: 'socks_02', name: 'リボンソックス', image: '', seasons: ['spring', 'summer', 'autumn', 'winter'] }
+        { id: 'socks_02', name: 'ラインソックス', image: '../img/socks02.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'socks_03', name: 'リブソックス', image: '../img/socks03.png', seasons: ['spring', 'summer', 'autumn', 'winter']  }
     ],
     shoes: [
-        { id: 'shoes_01', name: 'ミドルブーツ', image: 'img/shoes01.png', seasons:['spring', 'summer', 'autumn', 'winter'] },
-        { id: 'shoes_02', name: 'パンプス', image: 'img/shoes02.png', seasons:['spring', 'summer', 'autumn', 'winter'] }
+        { id: 'shoes_01', name: 'ミドルブーツ', image: '../img/shoes01.png', seasons:['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'shoes_02', name: 'パンプス', image: '../img/shoes02.png', seasons:['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'shoes_03', name: 'パンプス', image: '../img/shoes03.png', seasons:['spring', 'summer', 'autumn', 'winter'] }
     ],
     accessories: [
-        { id: 'accessory_01', name: 'リボン', image: '', seasons: ['spring', 'summer', 'autumn'] },
-        { id: 'accessory_02', name: 'ヘアクリップ', image: '', seasons: ['spring', 'summer', 'autumn', 'winter'] }
+        { id: 'accessory_01', name: 'リボン', image: '../img/accessory01.png', seasons: ['spring', 'summer', 'autumn'] },
+        { id: 'accessory_02', name: 'ヘアクリップ', image: '../img/accessory02.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'accessory_03', name: 'ヘアクリップ', image: '../img/accessory03.png', seasons: ['spring', 'summer', 'autumn', 'winter'] },
+        { id: 'accessory_04', name: 'ヘアクリップ', image: '../img/accessory04.png', seasons: ['spring', 'summer', 'autumn', 'winter'] }
     ],
     bags: [
         { id: 'bag_01', name: 'ベージュバッグ', image: '../img/bag01.png', seasons: ['spring', 'summer', 'autumn'] },
@@ -106,7 +112,7 @@ const EXCLUSIVE_CATEGORIES = {
     skirts: ['pants', 'dresses']
 };
 
-let layerOrder = ['socks', 'shoes', 'pants', 'skirts', 'inners', 'dresses', 'tops', 'outers', 'accessories', 'bags', 'hats'];
+let layerOrder = ['socks', 'shoes', 'pants', 'skirts', 'inners', 'dresses', 'tops', 'outers', 'bags', 'accessories', 'hats'];
 const ALLOW_NONE = new Set(['tops', 'outers', 'pants', 'skirts', 'dresses', 'socks', 'shoes', 'accessories', 'bags', 'hats']);
 const SEASONS = [
     { key: 'all', label: 'すべて' },
